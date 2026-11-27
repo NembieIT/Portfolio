@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { prefersReducedMotion } from '../../animations/motion';
 
 /** STITCH_THREEJS_START:ANIMATION_3 — wireframe torus knot with mouse parallax (logic preserved verbatim). */
 export default function TorusKnotScene() {
@@ -61,9 +62,10 @@ export default function TorusKnotScene() {
     window.addEventListener('resize', onResize);
 
     let animationFrameId = 0;
+    const shouldAnimate = !prefersReducedMotion();
 
     function animate() {
-      animationFrameId = requestAnimationFrame(animate);
+      if (shouldAnimate) animationFrameId = requestAnimationFrame(animate);
 
       mesh.rotation.x += 0.005;
       mesh.rotation.y += 0.005;

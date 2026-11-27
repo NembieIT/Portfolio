@@ -1,152 +1,245 @@
-import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
+import { lazy, Suspense, useRef } from 'react';
+import { useParallax } from '../animations/useParallax';
 import Reveal from '../components/common/Reveal';
+import HeroOrbit from '../components/editorial/HeroOrbit';
+import ParallaxLayer from '../components/editorial/ParallaxLayer';
+import ShaderBackdrop from '../components/editorial/ShaderBackdrop';
+import ShowcaseSection from '../components/editorial/showcase/ShowcaseSection';
+import StaggerList from '../components/editorial/StaggerList';
+import { useProjects } from '../hooks/useProjects';
 import { useLanguage } from '../i18n/LanguageContext';
 import portraitImg from '../pics/gioithieu.jpg';
 
-const ShaderBackground = lazy(() => import('../components/three/ShaderBackground'));
-const TorusKnotScene = lazy(() => import('../components/three/TorusKnotScene'));
+const ScrollCue = lazy(() => import('../components/editorial/ScrollCue'));
 
 export default function Home() {
+  const { state } = useProjects();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const featured = state.status === 'ready' ? state.projects.slice(0, 3) : [];
+
+  useParallax(rootRef);
+
+  return (
+    <div ref={rootRef} className="relative w-full">
+      <ShaderBackdrop />
+      <Hero />
+      <Manifesto />
+      <ShowcaseSection key="home-showcase" projects={featured} status={state.status} />
+      <FieldNotes />
+      <Closer />
+    </div>
+  );
+}
+
+function Hero() {
   const { messages } = useLanguage();
 
   return (
-    <div className="flex flex-col w-full relative min-h-screen">
-      {/* Interactive Shader Background */}
-      <div className="fixed inset-0 w-full h-full pointer-events-none -z-10">
-        <div className="absolute inset-0 w-full h-full opacity-60" style={{ display: 'block' }}>
-          <Suspense fallback={null}>
-            <ShaderBackground />
-          </Suspense>
+    <section className="relative z-10 flex min-h-[calc(100vh-5rem)] flex-col justify-end px-margin-desktop pb-stack-xl pt-16">
+      <div className="pointer-events-none absolute left-[var(--spacing-margin-desktop)] right-[var(--spacing-margin-desktop)] top-[5rem] z-0 h-[clamp(340px,48vh,560px)]">
+        <div className="pointer-events-auto h-full w-full">
+          <HeroOrbit />
         </div>
-        <div className="absolute inset-0 bg-background/40 backdrop-blur-[10px]"></div>
       </div>
-
-      {/* Hero Section */}
-      <section className="relative w-full min-h-[90vh] flex flex-col justify-center px-margin-desktop py-stack-xl">
-        <div className="max-w-container-max mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
-          {/* Text Content */}
-          <div className="lg:col-span-7 flex flex-col gap-stack-md z-10 relative">
-            <div className="absolute -left-12 -top-12 w-64 h-64 bg-primary/10 rounded-full blur-[80px] pointer-events-none"></div>
-            <Reveal className="flex flex-col gap-unit">
-              <span className="font-label-sm text-label-sm uppercase tracking-[0.3em] text-primary">
-                {messages.hero.kicker}
-              </span>
-              <h1 className="font-display-xl text-display-xl text-on-background leading-tight">
-                {messages.hero.greeting}
-                <br />
-                <span className="italic font-light text-surface-tint mix-blend-screen relative">
-                  {messages.hero.name}
-                  <span className="absolute -bottom-2 left-0 w-full h-[2px] bg-gradient-to-r from-primary to-transparent opacity-50"></span>
-                </span>
-              </h1>
-              <p className="font-display-lg-mobile text-display-lg-mobile text-on-surface-variant max-w-2xl leading-relaxed">
-                <span className="text-on-background">{messages.hero.role}</span>
+      <div className="relative z-10 mx-auto w-full max-w-container-max">
+        <Reveal className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-4 font-label-sm text-label-sm uppercase tracking-[0.22em] text-outline">
+          <span>{messages.editorial.issue}</span>
+          <span className="hidden sm:inline">{messages.editorial.masthead}</span>
+          <span>{messages.hero.kicker}</span>
+        </Reveal>
+        <div className="grid grid-cols-1 gap-gutter lg:grid-cols-12 lg:items-end">
+          <div className="flex flex-col gap-6 lg:col-span-9">
+            <ParallaxLayer speed={-0.05}>
+              <Reveal>
+                <h1 className="font-editorial text-[clamp(3.2rem,10vw,9rem)] font-medium uppercase leading-[0.86] tracking-[-0.04em] text-on-background">
+                  {messages.hero.greeting}
+                  <br />
+                  <span className="italic text-primary">{messages.hero.name}</span>
+                </h1>
+              </Reveal>
+            </ParallaxLayer>
+            <Reveal delay={90}>
+              <p className="max-w-3xl font-body-lg text-body-lg text-on-surface-variant">
+                {messages.hero.role}
               </p>
             </Reveal>
-            <Reveal delay={200}>
-              <p className="font-body-lg text-body-lg text-outline-variant max-w-lg">
-                {messages.hero.description}
-              </p>
-            </Reveal>
-            <Reveal delay={300}>
-              <div className="pt-8 flex flex-wrap items-center gap-6">
+            <Reveal delay={180}>
+              <div className="mt-2 flex flex-wrap items-center gap-6">
                 <Link
                   to="/work"
-                  className="group relative inline-flex items-center gap-4 bg-gradient-to-r from-primary to-secondary-fixed-dim px-8 py-4 rounded-full overflow-hidden transition-transform duration-500 hover:scale-[1.02]"
+                  className="group inline-flex min-h-12 items-center gap-3 bg-primary px-7 font-label-sm text-label-sm uppercase tracking-[0.2em] text-on-primary transition-transform duration-500 hover:translate-x-1"
                 >
-                  <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
-                  <span className="relative font-label-sm text-label-sm text-on-primary tracking-widest uppercase">
-                    {messages.hero.cta}
-                  </span>
-                  <span className="relative material-symbols-outlined text-on-primary group-hover:translate-x-2 transition-transform duration-500">
-                    arrow_forward
-                  </span>
+                  {messages.hero.cta}
+                  <span className="material-symbols-outlined text-base">arrow_forward</span>
                 </Link>
                 <Link
                   to="/contact"
-                  className="font-label-sm text-label-sm text-on-surface uppercase tracking-widest border-b border-outline-variant pb-1 hover:text-primary hover:border-primary transition-colors duration-300"
+                  className="min-h-11 border-b border-outline-variant pb-1 font-label-sm text-label-sm uppercase tracking-[0.2em] text-on-surface transition-colors duration-300 hover:border-primary hover:text-primary"
                 >
                   {messages.hero.ctaSecondary}
                 </Link>
               </div>
             </Reveal>
           </div>
-
-          {/* 3D Interactive Element */}
-          <Reveal initialScale delay={500} className="lg:col-span-5 h-[600px] relative z-0">
-            <div className="absolute inset-0 bg-secondary/5 rounded-full blur-[100px]"></div>
-            <div
-              className="absolute inset-0 w-full h-full mix-blend-screen"
-              style={{ display: 'block' }}
+          <ParallaxLayer speed={0.12} className="hidden lg:col-span-3 lg:block">
+            <Reveal
+              delay={260}
+              variant="left"
+              className="flex flex-col gap-4 border-l border-white/15 pl-6"
             >
-              <Suspense fallback={null}>
-                <TorusKnotScene />
-              </Suspense>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* About / Intro Section */}
-      <section className="relative w-full py-stack-xl px-margin-desktop bg-surface-container-lowest/80 backdrop-blur-3xl border-t border-white/[0.02]">
-        <div className="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter">
-          <div className="md:col-span-4 flex flex-col justify-between">
-            <div className="flex flex-col gap-8">
-              <h2 className="font-headline-lg text-headline-lg text-on-surface">
-                {messages.homeAbout.kicker}
-              </h2>
-              <div className="relative group max-w-[340px]">
-                <div className="absolute -inset-3 bg-gradient-to-br from-primary/30 via-secondary/20 to-transparent rounded-3xl blur-2xl opacity-60 group-hover:opacity-90 transition-opacity duration-700 pointer-events-none"></div>
-                <div className="relative rounded-2xl overflow-hidden border border-white/10">
-                  <img
-                    src={portraitImg}
-                    alt="Mai Tiến Dũng — chân dung lập trình viên full-stack"
-                    loading="lazy"
-                    className="w-full aspect-[4/5] object-cover transition-transform duration-1000 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent"></div>
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3">
-                    <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-                    <span className="font-label-sm text-label-sm text-on-surface uppercase tracking-widest">
-                      Full-stack Developer
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="w-12 h-[1px] bg-primary mt-8 md:mt-0"></div>
-          </div>
-          <div className="md:col-span-8 flex flex-col gap-8">
-            <h3 className="font-display-lg-mobile text-display-lg-mobile text-on-background leading-tight">
-              {messages.homeAbout.heading}
-            </h3>
-            {messages.homeAbout.paragraphs.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="font-body-lg text-body-lg text-on-surface-variant leading-relaxed"
-              >
-                {paragraph}
-              </p>
-            ))}
-            <div className="flex items-center gap-4 mt-8">
-              <span className="font-code-md text-code-md text-outline uppercase tracking-widest text-[10px]">
-                {messages.homeAbout.skillHeading}
+              <span className="font-code-md text-code-md uppercase tracking-[0.2em] text-primary">
+                01 / 04
               </span>
-              <div className="flex flex-wrap gap-2">
+              <p className="font-body-md text-body-md text-on-surface-variant">
+                {messages.hero.description}
+              </p>
+              <span className="flex items-center gap-3 font-label-sm text-label-sm uppercase tracking-[0.2em] text-outline">
+                <Suspense
+                  fallback={
+                    <span aria-hidden="true" className="font-code-md text-code-md text-primary">
+                      ↓
+                    </span>
+                  }
+                >
+                  <ScrollCue />
+                </Suspense>
+                {messages.editorial.scroll}
+              </span>
+            </Reveal>
+          </ParallaxLayer>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Manifesto() {
+  const { messages } = useLanguage();
+
+  return (
+    <section className="relative z-10 bg-paper px-margin-desktop py-stack-xl text-ink">
+      <div className="mx-auto grid max-w-container-max grid-cols-1 gap-gutter lg:grid-cols-12">
+        <Reveal className="flex flex-col gap-4 lg:col-span-3">
+          <span className="font-label-sm text-label-sm uppercase tracking-[0.25em]">
+            {messages.editorial.manifestoKicker}
+          </span>
+          <div aria-hidden="true" className="h-px w-16 bg-ink/40" />
+        </Reveal>
+        <div className="flex flex-col gap-10 lg:col-span-9">
+          <Reveal>
+            <h2 className="font-editorial text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.95] tracking-[-0.02em]">
+              {messages.homeAbout.heading}
+            </h2>
+          </Reveal>
+          <div className="grid grid-cols-1 gap-gutter md:grid-cols-[1fr_0.75fr] md:items-start">
+            <Reveal delay={100} className="flex flex-col gap-6">
+              {messages.homeAbout.paragraphs.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="font-body-lg text-body-lg leading-relaxed text-ink/80"
+                >
+                  {paragraph}
+                </p>
+              ))}
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <span className="font-label-sm text-label-sm uppercase tracking-[0.18em] text-ink/80">
+                  {messages.homeAbout.skillHeading}
+                </span>
                 {messages.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="px-3 py-1 bg-surface-container-high rounded-full font-label-sm text-label-sm text-on-surface border border-white/5"
+                    className="border border-ink/20 px-3 py-1 font-code-md text-code-md"
                   >
                     {skill}
                   </span>
                 ))}
               </div>
-            </div>
+            </Reveal>
+            <ParallaxLayer speed={0.12} className="relative">
+              <Reveal delay={200} className="relative">
+                <div
+                  className="absolute -inset-3 rotate-2 border border-ink/30"
+                  aria-hidden="true"
+                />
+                <img
+                  src={portraitImg}
+                  alt={`${messages.hero.name} — full-stack developer`}
+                  loading="lazy"
+                  className="relative aspect-[4/5] w-full border border-ink/20 object-cover"
+                />
+                <span className="absolute -bottom-4 left-4 bg-ink px-4 py-2 font-label-sm text-label-sm uppercase tracking-[0.18em] text-paper">
+                  Full-stack Developer
+                </span>
+              </Reveal>
+            </ParallaxLayer>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
+  );
+}
+
+function FieldNotes() {
+  const { messages } = useLanguage();
+
+  return (
+    <section className="relative z-10 border-t border-white/10 px-margin-desktop py-stack-xl">
+      <div className="mx-auto grid max-w-container-max grid-cols-1 gap-gutter lg:grid-cols-12">
+        <Reveal className="lg:col-span-4">
+          <span className="font-label-sm text-label-sm uppercase tracking-[0.25em] text-primary">
+            {messages.editorial.notesKicker}
+          </span>
+        </Reveal>
+        <StaggerList
+          className="flex flex-col lg:col-span-8"
+          itemClassName="grid grid-cols-[3rem_1fr] gap-4 border-b border-white/10 py-6"
+          items={messages.aboutPage.approach.items.map((item, index) => ({
+            key: item,
+            content: (
+              <>
+                <span className="font-code-md text-code-md text-primary">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <p className="font-body-lg text-body-lg text-on-surface-variant">{item}</p>
+              </>
+            ),
+          }))}
+        />
+      </div>
+    </section>
+  );
+}
+
+function Closer() {
+  const { messages } = useLanguage();
+
+  return (
+    <section className="relative z-10 px-margin-desktop pb-stack-xl">
+      <div className="mx-auto flex max-w-container-max flex-col gap-gutter border-y border-white/15 py-stack-lg md:flex-row md:items-end md:justify-between">
+        <ParallaxLayer speed={-0.07} className="flex-1">
+          <Reveal className="flex flex-col gap-5">
+            <span className="font-label-sm text-label-sm uppercase tracking-[0.25em] text-primary">
+              {messages.editorial.closerKicker}
+            </span>
+            <h2 className="font-editorial text-[clamp(2.5rem,7vw,6rem)] leading-[0.9] text-on-background">
+              {messages.editorial.closerTitle}
+            </h2>
+            <p className="max-w-xl font-body-lg text-body-lg text-on-surface-variant">
+              {messages.editorial.closerText}
+            </p>
+          </Reveal>
+        </ParallaxLayer>
+        <Reveal delay={120}>
+          <Link
+            to="/contact"
+            className="inline-flex min-h-12 items-center gap-3 bg-primary px-7 font-label-sm text-label-sm uppercase tracking-[0.2em] text-on-primary transition-transform duration-500 hover:translate-x-1"
+          >
+            {messages.hero.ctaSecondary}
+            <span className="material-symbols-outlined text-base">north_east</span>
+          </Link>
+        </Reveal>
+      </div>
+    </section>
   );
 }

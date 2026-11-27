@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { prefersReducedMotion } from '../../animations/motion';
 
 const VERTEX_SHADER = `attribute vec2 a_position;
 varying vec2 v_texCoord;
@@ -112,6 +113,7 @@ export default function ShaderBackground() {
     window.addEventListener('mousemove', onMouseMove);
 
     let animationFrameId = 0;
+    const animate = !prefersReducedMotion();
 
     function render(t: number) {
       if (typeof ResizeObserver === 'undefined') syncSize();
@@ -120,9 +122,9 @@ export default function ShaderBackground() {
       if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
       if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      animationFrameId = requestAnimationFrame(render);
+      if (animate) animationFrameId = requestAnimationFrame(render);
     }
-    animationFrameId = requestAnimationFrame(render);
+    render(0);
 
     return () => {
       cancelAnimationFrame(animationFrameId);

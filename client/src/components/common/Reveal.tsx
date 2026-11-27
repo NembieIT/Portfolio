@@ -1,54 +1,40 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { useInView } from '../../animations/useInView';
 
-const DELAY_CLASSES: Record<number, string> = {
-  0: '',
-  200: 'delay-200',
-  300: 'delay-300',
-  500: 'delay-500',
+type RevealVariant = 'up' | 'left' | 'scale';
+
+const HIDDEN_STATES: Record<RevealVariant, string> = {
+  up: 'translate-y-8',
+  left: '-translate-x-10',
+  scale: 'scale-[0.96]',
 };
 
 type RevealProps = {
   children: ReactNode;
   delay?: number;
-  initialScale?: boolean;
+  variant?: RevealVariant;
   className?: string;
 };
 
 export default function Reveal({
   children,
   delay = 0,
-  initialScale = false,
+  variant = 'up',
   className = '',
 }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.disconnect();
-          }
-        }
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' },
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  const hiddenClasses = initialScale ? 'opacity-0 scale-95' : 'opacity-0 translate-y-8';
+  const { ref, isInView } = useInView<HTMLDivElement>();
+  const hidden = isInView ? '' : HIDDEN_STATES[variant];
 
   return (
     <div
       ref={ref}
-      className={`transition-all duration-1000 ease-out ${visible ? '' : hiddenClasses} ${DELAY_CLASSES[delay] ?? ''} ${className}`}
+      className={`transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+        isInView ? 'translate-x-0 translate-y-0 scale-100 opacity-100' : `opacity-0 ${hidden}`
+      } ${className}`}
+      style={{
+        transitionDelay: isInView ? `${delay}ms` : '0ms',
+        willChange: isInView ? 'auto' : 'transform, opacity',
+      }}
     >
       {children}
     </div>

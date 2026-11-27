@@ -10,7 +10,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     pool: 'forks',
-    include: ['shared/src/**/*.test.ts', 'server/test/**/*.test.ts'],
+    include: ['shared/src/**/*.test.ts', 'server/test/**/*.test.ts', 'client/src/**/*.test.ts'],
     testTimeout: 60_000,
     hookTimeout: 60_000,
   },

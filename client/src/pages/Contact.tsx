@@ -38,11 +38,12 @@ export default function Contact() {
     };
 
     window.addEventListener('keydown', onKeyDown);
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     return () => {
       window.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
     };
   }, [confirmOpen]);
 
@@ -62,299 +63,281 @@ export default function Contact() {
       name: messages.contact.github,
       detail: 'github.com/NembieIT',
       href: 'https://github.com/NembieIT',
-      hover: 'hover:text-primary',
-      glow: 'from-primary/5',
-      icon: 'code',
     },
     {
       name: messages.contact.linkedin,
       detail: 'linkedin.com/in/tien-dung-mai',
       href: 'https://www.linkedin.com/in/tien-dung-mai-aa506235a/',
-      hover: 'hover:text-secondary-fixed-dim',
-      glow: 'from-secondary-fixed/5',
-      icon: 'work',
     },
-    {
-      name: 'Zalo',
-      detail: '0382514371',
-      href: 'https://zalo.me/0382514371',
-      hover: 'hover:text-secondary-fixed',
-      glow: 'from-secondary-fixed/5',
-      icon: 'chat',
-    },
-    {
-      name: messages.contact.email,
-      detail: 'mtdung240205@gmail.com',
-      href: 'mailto:mtdung240205@gmail.com',
-      hover: 'hover:text-primary-fixed',
-      glow: 'from-primary-container/10',
-      icon: 'mail',
-    },
-  ] as const;
+    { name: 'Zalo', detail: '0382514371', href: 'https://zalo.me/0382514371' },
+    { name: messages.contact.email, detail: PORTFOLIO_EMAIL, href: `mailto:${PORTFOLIO_EMAIL}` },
+  ];
 
   return (
-    <div className="flex flex-col w-full">
-      <section className="relative min-h-[80vh] w-full flex items-center justify-center px-margin-desktop py-stack-xl overflow-hidden">
-        {/* Ambient Background Glass / Glow */}
-        <div className="absolute inset-0 z-0 pointer-events-none opacity-30">
-          <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px] mix-blend-screen animate-[pulse_8s_ease-in-out_infinite]"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-secondary-fixed/10 rounded-full blur-[100px] mix-blend-screen animate-[pulse_10s_ease-in-out_infinite_reverse]"></div>
-        </div>
+    <div className="relative w-full">
+      <section className="px-margin-desktop pb-stack-xl pt-stack-xl">
+        <div className="mx-auto max-w-container-max">
+          <Reveal className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-4 font-label-sm text-label-sm uppercase tracking-[0.22em] text-outline">
+            <span>{messages.editorial.closerKicker}</span>
+            <span>{messages.editorial.issue}</span>
+          </Reveal>
+          <Reveal delay={90}>
+            <h1 className="font-editorial text-[clamp(3.2rem,10vw,9rem)] font-medium uppercase leading-[0.86] tracking-[-0.04em] text-on-background">
+              {messages.contact.heading}
+            </h1>
+          </Reveal>
+          <Reveal delay={180}>
+            <p className="mt-8 max-w-2xl font-body-lg text-body-lg text-on-surface-variant">
+              {messages.contact.description}
+            </p>
+          </Reveal>
 
-        <div className="relative z-10 w-full max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
-          {/* Headline & Direct Links */}
-          <div className="lg:col-span-7 flex flex-col gap-stack-md z-20">
-            <Reveal className="flex flex-col gap-6">
-              <div className="flex items-center gap-4">
-                <span className="w-12 h-px bg-primary/50"></span>
-                <span className="font-label-sm text-label-sm text-primary tracking-[0.2em] uppercase">
-                  {messages.contact.kicker}
+          <div className="mt-stack-lg grid grid-cols-1 gap-stack-lg lg:grid-cols-12">
+            <div className="flex flex-col gap-stack-md lg:col-span-5">
+              <Reveal className="flex flex-col gap-5 border-t border-primary/60 pt-6">
+                <span className="font-label-sm text-label-sm uppercase tracking-[0.22em] text-primary">
+                  {messages.editorial.nowBuilding}
                 </span>
-              </div>
-              <h1 className="font-display-xl text-display-xl text-on-surface leading-[1.1] tracking-[-0.03em]">
-                {messages.contact.heading}
-              </h1>
-            </Reveal>
-            <Reveal delay={150}>
-              <p className="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
-                {messages.contact.description}
-              </p>
-            </Reveal>
-            {/* Direct Social Links (Large) */}
-            <Reveal delay={250}>
-              <div className="mt-8 flex flex-col gap-4">
-                {socialLinks.map(({ name, detail, href, hover, glow, icon }) => (
+                <p className="font-editorial text-headline-lg text-headline-lg text-on-background">
+                  {messages.editorial.nowBuildingText}
+                </p>
+                <div className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary animate-pulse motion-reduce:animate-none"
+                  />
+                  <span className="font-body-md text-body-md text-on-surface-variant">
+                    {messages.editorial.availability}
+                  </span>
+                </div>
+              </Reveal>
+              <Reveal delay={100} className="flex flex-col gap-4 border-t border-white/15 pt-6">
+                <span className="font-label-sm text-label-sm uppercase tracking-[0.22em] text-outline">
+                  {messages.contact.localTime}
+                </span>
+                <HoChiMinhClock />
+              </Reveal>
+              <Reveal delay={180} className="flex flex-col gap-4 border-t border-white/15 pt-6">
+                <span className="font-label-sm text-label-sm uppercase tracking-[0.22em] text-outline">
+                  {messages.contact.direct}
+                </span>
+                {socialLinks.map(({ name, detail, href }) => (
                   <a
                     key={name}
-                    className={`group relative flex items-center justify-between p-6 bg-surface-container-low/40 backdrop-blur-md rounded-xl overflow-hidden transition-all duration-500 hover:bg-surface-container hover:scale-[1.02]`}
                     href={href}
                     {...(href.startsWith('http')
                       ? { target: '_blank', rel: 'noopener noreferrer' }
                       : {})}
+                    className="group flex min-h-11 items-center justify-between gap-4 border-b border-white/10 pb-3 transition-colors duration-300 hover:border-primary"
                   >
-                    <div
-                      className={`absolute inset-0 bg-gradient-to-r ${glow} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
-                    ></div>
-                    <div className="relative z-10 flex items-center gap-6">
-                      <span
-                        className={`material-symbols-outlined text-[24px] text-outline ${hover} transition-colors duration-300`}
-                      >
-                        {icon}
-                      </span>
-                      <div className="flex flex-col gap-1 min-w-0">
-                        <span
-                          className={`font-headline-lg text-headline-lg text-on-surface ${hover} transition-colors duration-300`}
-                        >
-                          {name}
-                        </span>
-                        <span className="font-code-md text-code-md text-outline truncate">
-                          {detail}
-                        </span>
-                      </div>
-                    </div>
-                    <span
-                      className={`relative z-10 material-symbols-outlined text-[32px] text-outline ${hover} transition-colors duration-300 transform group-hover:translate-x-2 group-hover:-translate-y-2`}
-                    >
-                      arrow_outward
+                    <span className="font-body-lg text-body-lg text-on-surface transition-colors duration-300 group-hover:text-primary">
+                      {name}
                     </span>
+                    <span className="font-code-md text-code-md text-outline">{detail}</span>
                   </a>
                 ))}
-              </div>
+              </Reveal>
+            </div>
+
+            <Reveal delay={120} className="lg:col-span-7">
+              <form
+                onSubmit={handleSubmit}
+                className="flex flex-col gap-10 border border-white/15 bg-surface-container-low/40 p-gutter md:p-stack-md"
+              >
+                <span className="font-code-md text-code-md uppercase tracking-[0.2em] text-primary">
+                  01 / {messages.contact.messageLabel}
+                </span>
+                <FloatingField
+                  id="name"
+                  label={messages.contact.nameLabel}
+                  placeholder={messages.contact.namePlaceholder}
+                  value={form.name}
+                  onChange={(value) => setField('name', value)}
+                  type="text"
+                />
+                <FloatingField
+                  id="email"
+                  label={messages.contact.emailLabel}
+                  placeholder={messages.contact.emailPlaceholder}
+                  value={form.email}
+                  onChange={(value) => setField('email', value)}
+                  type="email"
+                />
+                <FloatingField
+                  id="message"
+                  label={messages.contact.messageLabel}
+                  placeholder={messages.contact.messagePlaceholder}
+                  value={form.message}
+                  onChange={(value) => setField('message', value)}
+                  multiline
+                />
+                <button
+                  type="submit"
+                  className="group inline-flex min-h-12 items-center justify-center gap-3 bg-primary px-8 font-label-sm text-label-sm uppercase tracking-[0.2em] text-on-primary transition-transform duration-300 hover:translate-x-1"
+                >
+                  {messages.contact.submit}
+                  <span className="material-symbols-outlined text-base transition-transform duration-300 group-hover:translate-x-1">
+                    send
+                  </span>
+                </button>
+              </form>
             </Reveal>
           </div>
-
-          {/* Contact Form */}
-          <Reveal delay={200} className="lg:col-span-5 relative mt-stack-lg lg:mt-0 z-20">
-            <div className="absolute inset-0 bg-gradient-to-br from-surface-container-high/50 to-surface-container-low/50 backdrop-blur-2xl rounded-3xl transform rotate-1 scale-[1.03] -z-10"></div>
-            <div className="bg-surface-container/60 backdrop-blur-xl p-10 md:p-14 rounded-3xl shadow-2xl relative overflow-hidden">
-              {/* Inner Light Border */}
-              <div className="absolute inset-0 rounded-3xl border border-white/5 pointer-events-none"></div>
-
-              {confirmOpen ? (
-                <div
-                  role="dialog"
-                  aria-modal="true"
-                  aria-labelledby="gmail-confirm-title"
-                  className="fixed inset-0 z-[100] flex items-center justify-center p-margin-desktop"
-                >
-                  <button
-                    type="button"
-                    aria-label={messages.contact.cancel}
-                    onClick={() => setConfirmOpen(false)}
-                    className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-[fade-in_0.25s_ease-out]"
-                  ></button>
-                  <div className="relative w-full max-w-md bg-surface-container-high/95 backdrop-blur-2xl rounded-2xl border border-white/10 shadow-2xl p-stack-md animate-[modal-in_0.25s_ease-out]">
-                    <div className="flex flex-col items-center gap-5 text-center mb-gutter">
-                      <span className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">
-                        <span className="material-symbols-outlined text-[28px] text-primary">
-                          forward_to_inbox
-                        </span>
-                      </span>
-                      <h2
-                        id="gmail-confirm-title"
-                        className="font-headline-lg text-headline-lg text-on-surface"
-                      >
-                        {messages.contact.gmailConfirmTitle}
-                      </h2>
-                      <p className="font-body-md text-body-md text-on-surface-variant max-w-sm">
-                        {messages.contact.gmailConfirmText}
-                      </p>
-                    </div>
-                    <div className="bg-surface-container rounded-xl border border-white/5 p-gutter mb-gutter max-h-40 overflow-y-auto">
-                      <span className="block font-label-sm text-label-sm text-outline uppercase tracking-widest mb-2">
-                        {messages.contact.messageLabel}
-                      </span>
-                      <p className="font-body-md text-body-md text-on-surface whitespace-pre-wrap break-words">
-                        {form.message}
-                      </p>
-                    </div>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-end">
-                      <button
-                        type="button"
-                        onClick={() => setConfirmOpen(false)}
-                        className="font-label-sm text-label-sm uppercase tracking-[0.2em] text-on-surface-variant px-6 py-3 rounded-lg border border-outline-variant hover:text-on-surface hover:border-on-surface transition-colors duration-300"
-                      >
-                        {messages.contact.cancel}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleConfirm}
-                        autoFocus
-                        className="group relative overflow-hidden rounded-lg bg-gradient-to-r from-primary to-secondary-fixed-dim p-[1px] transition-all duration-300 hover:scale-[1.02] active:scale-[0.97] active:duration-100"
-                      >
-                        <div className="relative flex items-center justify-center gap-2 bg-transparent px-6 py-3">
-                          <span className="font-label-sm text-label-sm text-on-primary tracking-[0.2em] uppercase">
-                            {messages.contact.confirmOpen}
-                          </span>
-                          <span className="material-symbols-outlined text-[18px] text-on-primary group-hover:translate-x-1 transition-transform duration-300">
-                            arrow_outward
-                          </span>
-                        </div>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <form className="flex flex-col gap-10" onSubmit={handleSubmit}>
-                  <div className="relative group">
-                    <input
-                      className="peer w-full bg-transparent border-b border-outline-variant py-4 font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary transition-colors placeholder-transparent"
-                      id="name"
-                      placeholder={messages.contact.namePlaceholder}
-                      type="text"
-                      required
-                      value={form.name}
-                      onChange={(event) => setField('name', event.target.value)}
-                    />
-                    <label
-                      className="absolute left-0 top-4 font-label-sm text-label-sm text-outline uppercase tracking-wider transition-all peer-focus:-top-3 peer-focus:text-[10px] peer-focus:text-primary peer-valid:-top-3 peer-valid:text-[10px] peer-valid:text-primary cursor-text"
-                      htmlFor="name"
-                    >
-                      {messages.contact.nameLabel}
-                    </label>
-                    <span className="absolute right-0 bottom-4 w-2 h-2 rounded-full bg-secondary-fixed opacity-0 peer-focus:opacity-100 transition-opacity duration-300 shadow-[0_0_8px_rgba(125,244,255,0.8)]"></span>
-                  </div>
-                  <div className="relative group">
-                    <input
-                      className="peer w-full bg-transparent border-b border-outline-variant py-4 font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary transition-colors placeholder-transparent"
-                      id="email"
-                      placeholder={messages.contact.emailPlaceholder}
-                      required
-                      type="email"
-                      value={form.email}
-                      onChange={(event) => setField('email', event.target.value)}
-                    />
-                    <label
-                      className="absolute left-0 top-4 font-label-sm text-label-sm text-outline uppercase tracking-wider transition-all peer-focus:-top-3 peer-focus:text-[10px] peer-focus:text-primary peer-valid:-top-3 peer-valid:text-[10px] peer-valid:text-primary cursor-text"
-                      htmlFor="email"
-                    >
-                      {messages.contact.emailLabel}
-                    </label>
-                    <span className="absolute right-0 bottom-4 w-2 h-2 rounded-full bg-secondary-fixed opacity-0 peer-focus:opacity-100 transition-opacity duration-300 shadow-[0_0_8px_rgba(125,244,255,0.8)]"></span>
-                  </div>
-                  <div className="relative group mt-4">
-                    <textarea
-                      className="peer w-full bg-transparent border-b border-outline-variant py-4 font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary transition-colors placeholder-transparent resize-none"
-                      id="message"
-                      placeholder={messages.contact.messagePlaceholder}
-                      required
-                      rows={4}
-                      value={form.message}
-                      onChange={(event) => setField('message', event.target.value)}
-                    ></textarea>
-                    <label
-                      className="absolute left-0 top-4 font-label-sm text-label-sm text-outline uppercase tracking-wider transition-all peer-focus:-top-3 peer-focus:text-[10px] peer-focus:text-primary peer-valid:-top-3 peer-valid:text-[10px] peer-valid:text-primary cursor-text"
-                      htmlFor="message"
-                    >
-                      {messages.contact.messageLabel}
-                    </label>
-                  </div>
-
-                  <button
-                    className="mt-6 group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-primary to-primary-container p-[1px] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] active:duration-100"
-                    type="submit"
-                  >
-                    <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    <div className="relative bg-surface-container-high hover:bg-transparent transition-colors duration-300 rounded-[11px] py-4 px-8 flex items-center justify-center gap-3">
-                      <span className="font-label-sm text-label-sm text-on-surface uppercase tracking-[0.2em] group-hover:text-white transition-colors">
-                        {messages.contact.submit}
-                      </span>
-                      <span className="material-symbols-outlined text-[20px] text-primary group-hover:text-white transition-colors transform group-hover:translate-x-1">
-                        send
-                      </span>
-                    </div>
-                  </button>
-                </form>
-              )}
-            </div>
-          </Reveal>
         </div>
       </section>
 
-      {/* Location Section */}
-      <section className="w-full px-margin-desktop py-stack-lg border-t border-outline-variant/30">
-        <div className="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 gap-gutter items-center">
-          <Reveal className="flex flex-col gap-6">
-            <h3 className="font-headline-md text-headline-md text-on-surface">
-              {messages.footer.location}
-            </h3>
-            <p className="font-body-lg text-body-lg text-on-surface-variant max-w-sm">
-              {messages.contact.direct}
+      <section className="border-t border-white/10 px-margin-desktop py-stack-lg">
+        <div className="mx-auto grid max-w-container-max grid-cols-1 gap-gutter md:grid-cols-2 md:items-center">
+          <Reveal className="flex flex-col gap-5">
+            <span className="font-label-sm text-label-sm uppercase tracking-[0.25em] text-primary">
+              {messages.editorial.fieldOffice}
+            </span>
+            <h2 className="font-editorial text-[clamp(2.25rem,5vw,4rem)] leading-none text-on-background">
+              Cần Thơ
+            </h2>
+            <p className="max-w-sm font-body-lg text-body-lg text-on-surface-variant">
+              {messages.editorial.locationNote}
             </p>
-            <div className="flex flex-col gap-2 mt-4">
-              <span className="font-label-sm text-label-sm text-outline uppercase tracking-widest">
-                {messages.contact.localTime}
-              </span>
-              <HoChiMinhClock />
-            </div>
           </Reveal>
           <Reveal
-            delay={150}
-            className="relative h-[400px] w-full rounded-2xl overflow-hidden shadow-2xl group"
+            delay={120}
+            className="relative min-h-[320px] overflow-hidden border border-white/10"
           >
-            <div className="absolute inset-0 border border-white/10 z-20 rounded-2xl pointer-events-none"></div>
-            <div className="absolute inset-0 bg-gradient-to-br from-surface-container via-surface-container-low to-background z-0"></div>
-            <div className="absolute top-1/4 left-1/4 w-[300px] h-[300px] bg-primary/10 rounded-full blur-[80px] z-0"></div>
-            <div className="absolute bottom-1/4 right-1/4 w-[250px] h-[250px] bg-secondary-fixed/10 rounded-full blur-[70px] z-0"></div>
             <div
-              role="img"
-              aria-label="Cần Thơ, Vietnam — the Mekong Delta city."
-              className="relative z-10 w-full h-full flex flex-col items-center justify-center gap-6 text-center"
-            >
-              <span className="font-display-lg text-display-lg text-on-surface leading-none">
-                Cần Thơ
+              aria-hidden="true"
+              className="absolute inset-0 bg-[linear-gradient(var(--color-outline-variant)_1px,transparent_1px),linear-gradient(90deg,var(--color-outline-variant)_1px,transparent_1px)] bg-[size:40px_40px] opacity-20"
+            />
+            <div className="relative flex h-full min-h-[320px] flex-col items-center justify-center gap-6 p-gutter text-center">
+              <span className="font-display-lg text-display-lg text-on-background">10.0452° N</span>
+              <span className="font-label-sm text-label-sm uppercase tracking-[0.3em] text-outline">
+                105.7469° E · ICT · UTC+7
               </span>
-              <span className="font-label-sm text-label-sm text-outline uppercase tracking-[0.3em]">
-                Vietnam · 10.0452° N, 105.7469° E
-              </span>
-              <div className="flex items-center gap-2 bg-surface-container-high/80 backdrop-blur-md px-4 py-2 rounded-full border border-white/5">
-                <div className="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
-                <span className="font-label-sm text-label-sm text-on-surface">ICT · UTC+7</span>
+              <div className="flex items-center gap-2 border border-white/15 bg-surface-container/70 px-4 py-2">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 rounded-full bg-primary animate-pulse motion-reduce:animate-none"
+                />
+                <span className="font-label-sm text-label-sm text-on-surface">ICT</span>
               </div>
             </div>
           </Reveal>
         </div>
       </section>
+
+      {confirmOpen ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="gmail-confirm-title"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-margin-desktop"
+        >
+          <button
+            type="button"
+            aria-label={messages.contact.cancel}
+            onClick={() => setConfirmOpen(false)}
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-[fade-in_0.25s_ease-out]"
+          />
+          <div className="relative w-full max-w-md border border-white/15 bg-surface-container-high/95 p-stack-md shadow-2xl animate-[modal-in_0.25s_ease-out]">
+            <div className="mb-gutter flex flex-col items-center gap-5 text-center">
+              <span className="flex h-14 w-14 items-center justify-center bg-primary/10">
+                <span className="material-symbols-outlined text-[28px] text-primary">
+                  forward_to_inbox
+                </span>
+              </span>
+              <h2
+                id="gmail-confirm-title"
+                className="font-editorial text-headline-lg text-headline-lg text-on-surface"
+              >
+                {messages.contact.gmailConfirmTitle}
+              </h2>
+              <p className="font-body-md text-body-md text-on-surface-variant">
+                {messages.contact.gmailConfirmText}
+              </p>
+            </div>
+            <div className="mb-gutter max-h-40 overflow-y-auto border border-white/10 bg-surface-container p-gutter">
+              <span className="mb-2 block font-label-sm text-label-sm uppercase tracking-[0.18em] text-outline">
+                {messages.contact.messageLabel}
+              </span>
+              <p className="whitespace-pre-wrap break-words font-body-md text-body-md text-on-surface">
+                {form.message}
+              </p>
+            </div>
+            <div className="flex flex-col gap-4 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                onClick={() => setConfirmOpen(false)}
+                className="min-h-11 border border-outline-variant px-6 font-label-sm text-label-sm uppercase tracking-[0.18em] text-on-surface-variant transition-colors duration-300 hover:border-on-surface hover:text-on-surface"
+              >
+                {messages.contact.cancel}
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirm}
+                autoFocus
+                className="inline-flex min-h-11 items-center gap-2 bg-primary px-6 font-label-sm text-label-sm uppercase tracking-[0.18em] text-on-primary transition-transform duration-300 hover:translate-x-1"
+              >
+                {messages.contact.confirmOpen}
+                <span className="material-symbols-outlined text-base">arrow_outward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+type FloatingFieldProps = {
+  id: string;
+  label: string;
+  placeholder: string;
+  value: string;
+  onChange: (value: string) => void;
+  type?: 'text' | 'email';
+  multiline?: boolean;
+};
+
+function FloatingField({
+  id,
+  label,
+  placeholder,
+  value,
+  onChange,
+  type = 'text',
+  multiline = false,
+}: FloatingFieldProps) {
+  const fieldClasses =
+    'peer w-full min-h-12 border-b border-outline-variant bg-transparent py-4 font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary transition-colors placeholder-transparent';
+
+  return (
+    <div className="relative">
+      {multiline ? (
+        <textarea
+          id={id}
+          className={`${fieldClasses} resize-none`}
+          placeholder={placeholder}
+          required
+          rows={4}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      ) : (
+        <input
+          id={id}
+          className={fieldClasses}
+          placeholder={placeholder}
+          required
+          type={type}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      )}
+      <label
+        htmlFor={id}
+        className="pointer-events-none absolute left-0 top-4 font-label-sm text-label-sm uppercase tracking-wider text-outline transition-all peer-focus:-top-3 peer-focus:text-[10px] peer-focus:text-primary peer-valid:-top-3 peer-valid:text-[10px] peer-valid:text-primary"
+      >
+        {label}
+      </label>
     </div>
   );
 }

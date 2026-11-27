@@ -117,6 +117,57 @@
   --text-label-sm--line-height: 100%;
   --text-label-sm--letter-spacing: 0.1em;
   --text-label-sm--font-weight: 500;
+
+  /* Editorial Noir — newsprint inserts on top of the dark base */
+  --color-paper: oklch(0.96 0.018 85);
+  --color-ink: oklch(0.18 0.02 285);
+  --color-accent-red: oklch(0.68 0.19 28);
+  --font-editorial: 'Be Vietnam Pro', ui-serif, Georgia, serif;
+
+  /* Immersive Showcase — navy depth and electric highlights */
+  --color-immersive-navy: oklch(0.16 0.05 265);
+  --color-immersive-blue: oklch(0.72 0.16 255);
+}
+
+/* Static ambient wash behind the showcase. Gradients only — no animated blur. */
+.showcase-glow {
+  background:
+    radial-gradient(
+      circle at 14% 18%,
+      color-mix(in oklab, var(--color-primary-container) 26%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      circle at 86% 4%,
+      color-mix(in oklab, var(--color-secondary-container) 22%, transparent),
+      transparent 52%
+    ),
+    linear-gradient(180deg, var(--color-immersive-navy), transparent 78%);
+}
+
+/* Native fallback for the project rail: thin, low-contrast scrollbar and contained scroll chaining. */
+.showcase-rail {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-immersive-blue) rgb(255 255 255 / 0.08);
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.showcase-rail::-webkit-scrollbar {
+  height: 2px;
+}
+
+.showcase-rail::-webkit-scrollbar-track {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.showcase-rail::-webkit-scrollbar-thumb {
+  background: var(--color-immersive-blue);
+}
+
+.showcase-rail:focus-visible {
+  outline: 2px solid var(--color-immersive-blue);
+  outline-offset: -2px;
 }
 
 /* Responsive: pages use px-margin-desktop (80px). Collapse to the mobile margin (24px) below 768px.
@@ -136,6 +187,29 @@ body {
 body {
   overscroll-behavior: none;
   background-color: var(--color-background);
+}
+
+/* Lenis owns the scroll position; keep native smooth-scroll out of its way. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ScrollTrigger pin spacers must stay behind the fixed header. */
+.pin-spacer {
+  z-index: 0;
 }
 
 /* Tailwind v4 preflight resets button cursor to `default` — restore pointer,
@@ -165,6 +239,75 @@ button:not(:disabled),
   }
 }
 
+/* Portrait hover polish — transform/opacity only, so it stays on the compositor. */
+.portrait-shine {
+  animation: portrait-shine 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.portrait-float {
+  animation: portrait-float 2.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes portrait-shine {
+  0%,
+  25% {
+    transform: translateX(0) skewX(-12deg);
+  }
+  70%,
+  100% {
+    transform: translateX(320%) skewX(-12deg);
+  }
+}
+
+@keyframes portrait-float {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.16);
+  }
+}
+
 ::-webkit-scrollbar {
   display: none;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-label-sm);
+  font-size: var(--text-label-sm);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: var(--color-primary);
+}
+
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
 }

@@ -8,13 +8,7 @@ type LightboxProps = {
   onClose: () => void;
 };
 
-export default function Lightbox({
-  src,
-  alt,
-  caption,
-  closeLabel,
-  onClose,
-}: LightboxProps) {
+export default function Lightbox({ src, alt, caption, closeLabel, onClose }: LightboxProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
 
@@ -58,6 +52,8 @@ export default function Lightbox({
           <img
             src={src}
             alt={alt}
+            loading="lazy"
+            decoding="async"
             className="w-full max-h-[70vh] object-contain rounded-xl"
           />
           {caption ? (
