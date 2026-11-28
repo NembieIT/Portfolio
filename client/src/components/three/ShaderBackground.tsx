@@ -22,18 +22,18 @@ void main() {
     float noise = sin(uv.x * 3.0 + u_time * 0.5) * cos(uv.y * 3.0 - u_time * 0.3);
     noise += 0.5 * sin(uv.x * 6.0 - u_time * 0.8) * cos(uv.y * 6.0 + u_time * 0.4);
     
-    // Base dark colors from Lumina Noir theme
-    vec3 color1 = vec3(0.074, 0.074, 0.074); // #131313
-    vec3 color2 = vec3(0.11, 0.106, 0.106); // #1c1b1b
-    vec3 accent = vec3(0.741, 0.0, 1.0);     // #bd00ff (Custom Violet)
-    
-    // Mix based on noise and mouse position
+    // Warm giấy dó cream & lacquer fluid tones
+    vec3 color1 = vec3(0.961, 0.929, 0.878); // #F5EDE0
+    vec3 color2 = vec3(0.929, 0.878, 0.800); // #EDE0CC
+    vec3 accent = vec3(0.608, 0.227, 0.165); // #9B3A2A (Lacquer Red)
+    vec3 gold   = vec3(0.604, 0.447, 0.188); // #9A7230 (Antique Gold)
+
     float dist = distance(uv, m);
-    float glow = smoothstep(0.4, 0.0, dist) * 0.15;
-    
+    float glow = smoothstep(0.45, 0.0, dist) * 0.10;
+
     vec3 finalColor = mix(color1, color2, noise * 0.5 + 0.5);
-    finalColor += accent * glow;
-    
+    finalColor = mix(finalColor, mix(accent, gold, 0.45), glow);
+
     gl_FragColor = vec4(finalColor, 1.0);
 }`;
 

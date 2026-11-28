@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import type { ContactMessageInput } from '@shared/index';
 import Reveal from '../components/common/Reveal';
+import TiltCard from '../components/editorial/TiltCard';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { Messages } from '../i18n/translations';
 
@@ -74,11 +75,11 @@ export default function Contact() {
   ];
 
   return (
-    <div className="relative w-full">
+    <div className="relative w-full bg-background">
       <section className="px-margin-desktop pb-stack-xl pt-stack-xl">
         <div className="mx-auto max-w-container-max">
-          <Reveal className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-4 font-label-sm text-label-sm uppercase tracking-[0.22em] text-outline">
-            <span>{messages.editorial.closerKicker}</span>
+          <Reveal className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-black/15 pb-4 font-label-sm text-label-sm uppercase tracking-[0.22em] text-on-surface-variant">
+            <span>◆ {messages.editorial.closerKicker}</span>
             <span>{messages.editorial.issue}</span>
           </Reveal>
           <Reveal delay={90}>
@@ -94,11 +95,11 @@ export default function Contact() {
 
           <div className="mt-stack-lg grid grid-cols-1 gap-stack-lg lg:grid-cols-12">
             <div className="flex flex-col gap-stack-md lg:col-span-5">
-              <Reveal className="flex flex-col gap-5 border-t border-primary/60 pt-6">
+              <Reveal className="flex flex-col gap-5 border-t-2 border-primary pt-6">
                 <span className="font-label-sm text-label-sm uppercase tracking-[0.22em] text-primary">
-                  {messages.editorial.nowBuilding}
+                  ◆ {messages.editorial.nowBuilding}
                 </span>
-                <p className="font-editorial text-headline-lg text-headline-lg text-on-background">
+                <p className="font-editorial text-headline-lg text-on-background">
                   {messages.editorial.nowBuildingText}
                 </p>
                 <div className="flex items-start gap-3">
@@ -111,14 +112,14 @@ export default function Contact() {
                   </span>
                 </div>
               </Reveal>
-              <Reveal delay={100} className="flex flex-col gap-4 border-t border-white/15 pt-6">
-                <span className="font-label-sm text-label-sm uppercase tracking-[0.22em] text-outline">
+              <Reveal delay={100} className="flex flex-col gap-4 border-t border-black/15 pt-6">
+                <span className="font-label-sm text-label-sm uppercase tracking-[0.22em] text-on-surface-variant">
                   {messages.contact.localTime}
                 </span>
                 <HoChiMinhClock />
               </Reveal>
-              <Reveal delay={180} className="flex flex-col gap-4 border-t border-white/15 pt-6">
-                <span className="font-label-sm text-label-sm uppercase tracking-[0.22em] text-outline">
+              <Reveal delay={180} className="flex flex-col gap-4 border-t border-black/15 pt-6">
+                <span className="font-label-sm text-label-sm uppercase tracking-[0.22em] text-on-surface-variant">
                   {messages.contact.direct}
                 </span>
                 {socialLinks.map(({ name, detail, href }) => (
@@ -128,21 +129,23 @@ export default function Contact() {
                     {...(href.startsWith('http')
                       ? { target: '_blank', rel: 'noopener noreferrer' }
                       : {})}
-                    className="group flex min-h-11 items-center justify-between gap-4 border-b border-white/10 pb-3 transition-colors duration-300 hover:border-primary"
+                    className="group flex min-h-11 items-center justify-between gap-4 border-b border-black/10 pb-3 transition-colors duration-300 hover:border-primary"
                   >
                     <span className="font-body-lg text-body-lg text-on-surface transition-colors duration-300 group-hover:text-primary">
                       {name}
                     </span>
-                    <span className="font-code-md text-code-md text-outline">{detail}</span>
+                    <span className="font-code-md text-code-md text-on-surface-variant transition-colors group-hover:text-primary">
+                      {detail}
+                    </span>
                   </a>
                 ))}
               </Reveal>
             </div>
 
-            <Reveal delay={120} className="lg:col-span-7">
+            <Reveal delay={120} className="ornament-corners lg:col-span-7">
               <form
                 onSubmit={handleSubmit}
-                className="flex flex-col gap-10 border border-white/15 bg-surface-container-low/40 p-gutter md:p-stack-md"
+                className="flex flex-col gap-10 border border-black/15 bg-surface p-gutter shadow-sm md:p-stack-md"
               >
                 <span className="font-code-md text-code-md uppercase tracking-[0.2em] text-primary">
                   01 / {messages.contact.messageLabel}
@@ -173,7 +176,7 @@ export default function Contact() {
                 />
                 <button
                   type="submit"
-                  className="group inline-flex min-h-12 items-center justify-center gap-3 bg-primary px-8 font-label-sm text-label-sm uppercase tracking-[0.2em] text-on-primary transition-transform duration-300 hover:translate-x-1"
+                  className="group inline-flex min-h-12 items-center justify-center gap-3 bg-primary px-8 font-label-sm text-label-sm uppercase tracking-[0.2em] text-on-primary transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#7A2518]"
                 >
                   {messages.contact.submit}
                   <span className="material-symbols-outlined text-base transition-transform duration-300 group-hover:translate-x-1">
@@ -186,11 +189,11 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="border-t border-white/10 px-margin-desktop py-stack-lg">
+      <section className="border-t border-black/10 bg-surface-container px-margin-desktop py-stack-lg">
         <div className="mx-auto grid max-w-container-max grid-cols-1 gap-gutter md:grid-cols-2 md:items-center">
           <Reveal className="flex flex-col gap-5">
             <span className="font-label-sm text-label-sm uppercase tracking-[0.25em] text-primary">
-              {messages.editorial.fieldOffice}
+              ◆ {messages.editorial.fieldOffice}
             </span>
             <h2 className="font-editorial text-[clamp(2.25rem,5vw,4rem)] leading-none text-on-background">
               Cần Thơ
@@ -199,27 +202,26 @@ export default function Contact() {
               {messages.editorial.locationNote}
             </p>
           </Reveal>
-          <Reveal
-            delay={120}
-            className="relative min-h-[320px] overflow-hidden border border-white/10"
-          >
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-[linear-gradient(var(--color-outline-variant)_1px,transparent_1px),linear-gradient(90deg,var(--color-outline-variant)_1px,transparent_1px)] bg-[size:40px_40px] opacity-20"
-            />
-            <div className="relative flex h-full min-h-[320px] flex-col items-center justify-center gap-6 p-gutter text-center">
-              <span className="font-display-lg text-display-lg text-on-background">10.0452° N</span>
-              <span className="font-label-sm text-label-sm uppercase tracking-[0.3em] text-outline">
-                105.7469° E · ICT · UTC+7
-              </span>
-              <div className="flex items-center gap-2 border border-white/15 bg-surface-container/70 px-4 py-2">
-                <span
-                  aria-hidden="true"
-                  className="h-2 w-2 rounded-full bg-primary animate-pulse motion-reduce:animate-none"
-                />
-                <span className="font-label-sm text-label-sm text-on-surface">ICT</span>
+          <Reveal delay={120}>
+            <TiltCard className="ornament-corners relative min-h-[320px] overflow-hidden border border-black/15 bg-surface shadow-sm">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[linear-gradient(var(--color-outline-variant)_1px,transparent_1px),linear-gradient(90deg,var(--color-outline-variant)_1px,transparent_1px)] bg-[size:40px_40px] opacity-35"
+              />
+              <div className="relative flex h-full min-h-[320px] flex-col items-center justify-center gap-6 p-gutter text-center">
+                <span className="font-editorial text-display-lg text-on-background">10.0452° N</span>
+                <span className="font-label-sm text-label-sm uppercase tracking-[0.3em] text-on-surface-variant">
+                  105.7469° E · ICT · UTC+7
+                </span>
+                <div className="flex items-center gap-2 border border-secondary/40 bg-background/90 px-4 py-2">
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 rounded-full bg-primary animate-pulse motion-reduce:animate-none"
+                  />
+                  <span className="font-label-sm text-label-sm text-on-surface">ICT</span>
+                </div>
               </div>
-            </div>
+            </TiltCard>
           </Reveal>
         </div>
       </section>
@@ -235,9 +237,9 @@ export default function Contact() {
             type="button"
             aria-label={messages.contact.cancel}
             onClick={() => setConfirmOpen(false)}
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-[fade-in_0.25s_ease-out]"
+            className="absolute inset-0 bg-[#1A1008]/55 backdrop-blur-sm animate-[fade-in_0.25s_ease-out]"
           />
-          <div className="relative w-full max-w-md border border-white/15 bg-surface-container-high/95 p-stack-md shadow-2xl animate-[modal-in_0.25s_ease-out]">
+          <div className="relative w-full max-w-md border border-black/15 bg-surface p-stack-md shadow-2xl animate-[modal-in_0.25s_ease-out]">
             <div className="mb-gutter flex flex-col items-center gap-5 text-center">
               <span className="flex h-14 w-14 items-center justify-center bg-primary/10">
                 <span className="material-symbols-outlined text-[28px] text-primary">
@@ -246,7 +248,7 @@ export default function Contact() {
               </span>
               <h2
                 id="gmail-confirm-title"
-                className="font-editorial text-headline-lg text-headline-lg text-on-surface"
+                className="font-editorial text-headline-lg text-on-surface"
               >
                 {messages.contact.gmailConfirmTitle}
               </h2>
@@ -254,8 +256,8 @@ export default function Contact() {
                 {messages.contact.gmailConfirmText}
               </p>
             </div>
-            <div className="mb-gutter max-h-40 overflow-y-auto border border-white/10 bg-surface-container p-gutter">
-              <span className="mb-2 block font-label-sm text-label-sm uppercase tracking-[0.18em] text-outline">
+            <div className="mb-gutter max-h-40 overflow-y-auto border border-black/10 bg-surface-container-low p-gutter">
+              <span className="mb-2 block font-label-sm text-label-sm uppercase tracking-[0.18em] text-on-surface-variant">
                 {messages.contact.messageLabel}
               </span>
               <p className="whitespace-pre-wrap break-words font-body-md text-body-md text-on-surface">
@@ -334,7 +336,7 @@ function FloatingField({
       )}
       <label
         htmlFor={id}
-        className="pointer-events-none absolute left-0 top-4 font-label-sm text-label-sm uppercase tracking-wider text-outline transition-all peer-focus:-top-3 peer-focus:text-[10px] peer-focus:text-primary peer-valid:-top-3 peer-valid:text-[10px] peer-valid:text-primary"
+        className="pointer-events-none absolute left-0 top-4 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant transition-all peer-focus:-top-3 peer-focus:text-[10px] peer-focus:text-primary peer-valid:-top-3 peer-valid:text-[10px] peer-valid:text-primary"
       >
         {label}
       </label>

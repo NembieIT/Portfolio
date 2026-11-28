@@ -10,8 +10,8 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="w-full bg-surface-container-lowest pt-stack-xl pb-stack-md px-margin-desktop">
-      <div className="max-w-container-max mx-auto border-t border-outline-variant pt-gutter">
+    <footer className="w-full bg-surface-container pt-stack-xl pb-stack-md px-margin-desktop">
+      <div className="max-w-container-max mx-auto border-t border-black/10 pt-gutter">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
           <div className="space-y-gutter">
             <h2 className="font-display-lg text-display-lg text-on-surface leading-none">
@@ -36,7 +36,7 @@ export default function Footer() {
                 </a>
               ))}
             </div>
-            <div className="font-label-sm text-label-sm text-outline">
+            <div className="font-label-sm text-label-sm text-on-surface-variant">
               © 2026 MAI TIẾN DŨNG. {messages.footer.rights.toUpperCase()}
             </div>
           </div>

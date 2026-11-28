@@ -29,12 +29,14 @@ export default function StoryCopy({
   return (
     <div className={`flex flex-col ${featured ? 'gap-6' : compact ? 'gap-4' : 'gap-5'}`}>
       <div className="flex items-center gap-3 font-code-md text-code-md uppercase tracking-[0.18em]">
-        <span className="text-immersive-blue">
+        <span className="font-semibold text-primary">
           #{number}
-          {total ? <span className="text-outline"> / {String(total).padStart(2, '0')}</span> : null}
+          {total ? (
+            <span className="text-on-surface-variant"> / {String(total).padStart(2, '0')}</span>
+          ) : null}
         </span>
-        <span aria-hidden="true" className="h-px flex-1 bg-white/15" />
-        <span className="text-outline">{project.category}</span>
+        <span aria-hidden="true" className="h-px flex-1 bg-black/15" />
+        <span className="text-on-surface-variant">{project.category}</span>
       </div>
       <h3
         className={
@@ -48,8 +50,8 @@ export default function StoryCopy({
         {title}
       </h3>
       {featured ? null : (
-        <p className="font-label-sm text-label-sm uppercase tracking-[0.16em] text-outline">
-          {messages.showcase.overviewLabel}
+        <p className="font-label-sm text-label-sm uppercase tracking-[0.16em] text-secondary">
+          ◆ {messages.showcase.overviewLabel}
         </p>
       )}
       <p
@@ -60,29 +62,27 @@ export default function StoryCopy({
         {description}
       </p>
       <dl
-        className={`grid grid-cols-1 gap-3 border-y border-white/10 ${compact ? 'py-4' : 'py-4'}`}
+        className={`grid grid-cols-1 gap-3 border-y border-black/10 ${compact ? 'py-4' : 'py-4'}`}
       >
         <div className="grid grid-cols-[4.5rem_1fr] gap-3">
-          <dt className="font-label-sm text-label-sm uppercase tracking-[0.16em] text-outline">
+          <dt className="font-label-sm text-label-sm uppercase tracking-[0.16em] text-on-surface-variant">
             {messages.showcase.roleLabel}
           </dt>
-          <dd className="font-code-md text-code-md text-on-surface-variant">{project.category}</dd>
+          <dd className="font-code-md text-code-md text-on-surface">{project.category}</dd>
         </div>
         <div className="grid grid-cols-[4.5rem_1fr] gap-3">
-          <dt className="font-label-sm text-label-sm uppercase tracking-[0.16em] text-outline">
+          <dt className="font-label-sm text-label-sm uppercase tracking-[0.16em] text-on-surface-variant">
             {messages.showcase.stackLabel}
           </dt>
           <dd>
             {featured ? (
-              <span className="font-code-md text-code-md text-on-surface-variant">
-                {project.tech}
-              </span>
+              <span className="font-code-md text-code-md text-on-surface">{project.tech}</span>
             ) : (
               <ul className="flex flex-wrap gap-2">
                 {stack.map((item) => (
                   <li
                     key={item}
-                    className="border border-white/15 bg-white/[0.03] px-2.5 py-1 font-code-md text-code-md text-on-surface-variant"
+                    className="border border-black/15 bg-surface-container px-2.5 py-1 font-code-md text-code-md text-on-surface"
                   >
                     {item}
                   </li>

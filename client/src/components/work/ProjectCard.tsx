@@ -1,5 +1,7 @@
 import type { ProjectDto } from '@shared/index';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { useProjectDetail } from '../../ui/ProjectDetailContext';
 import { resolveProjectImage } from './projectImages';
 
 type AccentStyles = {
@@ -15,26 +17,26 @@ const ACCENT_STYLES: Record<ProjectDto['accent'], AccentStyles> = {
   primary: {
     bar: 'bg-primary',
     text: 'text-primary',
-    chip: 'bg-primary/15 border-primary/40 text-primary',
-    hoverShadow: 'hover:shadow-primary/25',
-    hoverBorder: 'hover:border-primary/40',
+    chip: 'bg-background/90 border-primary/40 text-primary',
+    hoverShadow: 'hover:shadow-primary/15',
+    hoverBorder: 'hover:border-primary/50',
     buttonSolid: 'bg-primary text-on-primary',
   },
   secondary: {
     bar: 'bg-secondary',
     text: 'text-secondary',
-    chip: 'bg-secondary/15 border-secondary/40 text-secondary',
-    hoverShadow: 'hover:shadow-secondary/25',
-    hoverBorder: 'hover:border-secondary/40',
+    chip: 'bg-background/90 border-secondary/45 text-secondary',
+    hoverShadow: 'hover:shadow-secondary/15',
+    hoverBorder: 'hover:border-secondary/50',
     buttonSolid: 'bg-secondary text-on-secondary',
   },
   'inverse-primary': {
-    bar: 'bg-inverse-primary',
-    text: 'text-inverse-primary',
-    chip: 'bg-inverse-primary/15 border-inverse-primary/40 text-inverse-primary',
-    hoverShadow: 'hover:shadow-inverse-primary/25',
-    hoverBorder: 'hover:border-inverse-primary/40',
-    buttonSolid: 'bg-inverse-primary text-white',
+    bar: 'bg-[#6E1A17]',
+    text: 'text-[#6E1A17]',
+    chip: 'bg-[#6E1A17]/95 border-[#E3C36B]/50 text-[#E3C36B]',
+    hoverShadow: 'hover:shadow-primary/15',
+    hoverBorder: 'hover:border-primary/50',
+    buttonSolid: 'bg-[#6E1A17] text-[#F5EDE0]',
   },
 };
 
@@ -45,6 +47,8 @@ type ProjectCardProps = {
 
 export default function ProjectCard({ project, className = '' }: ProjectCardProps) {
   const { locale, messages } = useLanguage();
+  const { openProjectDetail } = useProjectDetail();
+  const reduced = useReducedMotion();
   const accent = ACCENT_STYLES[project.accent];
 
   const isVietnamese = locale === 'vi';
@@ -54,37 +58,49 @@ export default function ProjectCard({ project, className = '' }: ProjectCardProp
   const imageSrc = resolveProjectImage(project.title, project.imageUrl);
 
   return (
-    <article
-      className={`group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface-container/40 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl ${accent.hoverShadow} ${accent.hoverBorder} ${className}`}
+    <motion.article
+      whileHover={reduced ? undefined : { rotate: -1.8, y: -6 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+      className={`group relative flex flex-col overflow-hidden rounded-xl border border-black/10 bg-surface shadow-sm transition-shadow duration-500 hover:shadow-2xl ${accent.hoverShadow} ${accent.hoverBorder} ${className}`}
     >
       <div className={`h-1 w-full ${accent.bar}`} />
-      <div className="relative aspect-[16/10] overflow-hidden">
+      <div className="relative aspect-[16/10] overflow-hidden bg-surface-container">
         <img
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           alt={project.alt}
           src={imageSrc}
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-surface-container/70 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1A1008]/45 via-transparent to-transparent" />
+        <span className="pointer-events-none absolute inset-0 transition-shadow duration-300 group-hover:shadow-[inset_0_0_0_3px_var(--color-primary)]" />
         <span
-          className={`absolute top-4 left-4 font-label-sm text-label-sm uppercase tracking-widest px-3 py-1.5 rounded-sm border backdrop-blur-md ${accent.chip}`}
+          className={`absolute left-4 top-4 rounded-sm border px-3 py-1.5 font-label-sm text-label-sm uppercase tracking-widest backdrop-blur-sm ${accent.chip}`}
         >
           {project.category}
         </span>
       </div>
       <div className="flex flex-1 flex-col gap-3 p-gutter">
-        <h3 className="font-headline-md text-headline-md text-on-background leading-tight">
+        <h3 className="font-editorial text-headline-md leading-tight text-on-background">
           {title}
         </h3>
-        <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        <p className="font-body-md text-body-md leading-relaxed text-on-surface-variant">
           {description}
         </p>
-        <div className="mt-auto pt-4 border-t border-white/10 flex flex-wrap items-center gap-2">
+        <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-black/10 pt-4">
+          <button
+            type="button"
+            onClick={() => openProjectDetail(project)}
+            className={`inline-flex items-center gap-2 rounded-md px-4 py-2 font-label-sm text-label-sm uppercase tracking-widest transition-transform duration-300 hover:scale-[1.03] ${accent.buttonSolid}`}
+            aria-label={`${messages.workCard.viewDetails} — ${title}`}
+          >
+            <span className="material-symbols-outlined text-base">article</span>
+            {messages.workCard.viewDetails}
+          </button>
           <a
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-md font-label-sm text-label-sm uppercase tracking-widest transition-transform duration-300 hover:scale-[1.03] ${accent.buttonSolid}`}
+            className={`inline-flex items-center gap-2 rounded-md border border-black/15 px-4 py-2 font-label-sm text-label-sm uppercase tracking-widest transition-colors duration-300 hover:border-primary hover:bg-primary/5 ${accent.text}`}
             aria-label={`${messages.workCard.viewGithub} — ${title}`}
           >
             <span className="material-symbols-outlined text-base">code</span>
@@ -95,7 +111,7 @@ export default function ProjectCard({ project, className = '' }: ProjectCardProp
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-md font-label-sm text-label-sm uppercase tracking-widest border transition-colors duration-300 hover:bg-white/10 ${accent.text}`}
+              className={`inline-flex items-center gap-2 rounded-md border border-black/15 px-4 py-2 font-label-sm text-label-sm uppercase tracking-widest transition-colors duration-300 hover:border-primary hover:bg-primary/5 ${accent.text}`}
               aria-label={`${messages.workCard.viewDemo} — ${title}`}
             >
               <span className="material-symbols-outlined text-base">open_in_new</span>
@@ -104,6 +120,6 @@ export default function ProjectCard({ project, className = '' }: ProjectCardProp
           ) : null}
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

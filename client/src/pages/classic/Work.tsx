@@ -10,7 +10,7 @@ export default function Work() {
   return (
     <div className="flex flex-col w-full px-margin-desktop py-stack-lg gap-stack-lg">
       <Reveal>
-        <div className="w-full flex flex-col gap-stack-md border-b border-white/5 pb-gutter md:flex-row md:items-end md:justify-between md:gap-gutter">
+        <div className="w-full flex flex-col gap-stack-md border-b border-black/10 pb-gutter md:flex-row md:items-end md:justify-between md:gap-gutter">
           <div className="flex flex-col gap-4 min-w-0">
             <span className="font-label-sm text-label-sm text-primary uppercase tracking-[0.2em] flex items-center gap-4">
               <div className="w-8 h-[1px] bg-primary"></div>
@@ -32,7 +32,7 @@ export default function Work() {
             <span className="font-label-sm text-label-sm text-on-surface uppercase tracking-[0.2em] [writing-mode:vertical-rl] transform rotate-180">
               {messages.workPage.kicker}
             </span>
-            <div className="h-16 w-px bg-white/20"></div>
+            <div className="h-16 w-px bg-black/20"></div>
             {state.status === 'ready' ? (
               <span className="font-headline-md text-headline-md text-primary italic">
                 {messages.workPage.projectCount(state.projects.length)}
@@ -80,7 +80,7 @@ function WorkCardSkeleton() {
     <div
       role="status"
       aria-label="Loading projects"
-      className="relative w-full rounded-2xl overflow-hidden bg-surface-container/40 border border-white/10 animate-pulse"
+      className="relative w-full rounded-2xl overflow-hidden bg-surface border border-black/10 animate-pulse"
     >
       <div className="h-1 w-full bg-surface-container-high"></div>
       <div className="aspect-[16/10] bg-surface-container-high"></div>

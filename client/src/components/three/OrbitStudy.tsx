@@ -55,9 +55,9 @@ export default function OrbitStudy({ className = '' }: OrbitStudyProps) {
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 
-    const primary = themeColor('--color-primary', '#ecb2ff');
-    const secondary = themeColor('--color-secondary', '#d3fbff');
-    const accent = themeColor('--color-primary-container', '#bd00ff');
+    const primary = themeColor('--color-primary', '#9B3A2A');
+    const secondary = themeColor('--color-secondary', '#9A7230');
+    const accent = themeColor('--color-lacquer-deep', '#6E1A17');
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
@@ -74,7 +74,7 @@ export default function OrbitStudy({ className = '' }: OrbitStudyProps) {
       color: primary,
       wireframe: true,
       transparent: true,
-      opacity: 0.62,
+      opacity: 0.72,
       depthWrite: false,
     });
     geometries.push(shellGeometry);
@@ -82,12 +82,11 @@ export default function OrbitStudy({ className = '' }: OrbitStudyProps) {
     const shell = new THREE.Mesh(shellGeometry, shellMaterial);
     group.add(shell);
 
-    const coreGeometry = new THREE.IcosahedronGeometry(1.02, 1);
+    const coreGeometry = new THREE.IcosahedronGeometry(0.95, 1);
     const coreMaterial = new THREE.MeshBasicMaterial({
-      color: accent,
+      color: secondary,
       transparent: true,
-      opacity: 0.1,
-      blending: THREE.AdditiveBlending,
+      opacity: 0.14,
       depthWrite: false,
     });
     geometries.push(coreGeometry);
@@ -96,24 +95,23 @@ export default function OrbitStudy({ className = '' }: OrbitStudyProps) {
     group.add(core);
 
     const orbitSpecs = [
-      { radius: 2.1, color: primary, opacity: 0.42, speed: 0.0035, tilt: [0.42, 0, 0.1] },
-      { radius: 2.75, color: secondary, opacity: 0.3, speed: -0.0026, tilt: [1.16, 0.25, -0.2] },
-      { radius: 3.35, color: accent, opacity: 0.22, speed: 0.0019, tilt: [0.2, 0.85, 0.3] },
+      { radius: 2.1, color: primary, opacity: 0.55, speed: 0.0035, tilt: [0.42, 0, 0.1] },
+      { radius: 2.75, color: secondary, opacity: 0.45, speed: -0.0026, tilt: [1.16, 0.25, -0.2] },
+      { radius: 3.35, color: accent, opacity: 0.35, speed: 0.0019, tilt: [0.2, 0.85, 0.3] },
     ] as const;
 
     const rings: THREE.Mesh[] = [];
     const ringSpeeds: number[] = [];
     const dots: OrbitDot[] = [];
-    const dotGeometry = new THREE.SphereGeometry(0.06, 10, 10);
+    const dotGeometry = new THREE.SphereGeometry(0.065, 10, 10);
     geometries.push(dotGeometry);
 
     orbitSpecs.forEach((spec, index) => {
-      const ringGeometry = new THREE.TorusGeometry(spec.radius, 0.007, 6, 96);
+      const ringGeometry = new THREE.TorusGeometry(spec.radius, 0.008, 6, 96);
       const ringMaterial = new THREE.MeshBasicMaterial({
         color: spec.color,
         transparent: true,
         opacity: spec.opacity,
-        blending: THREE.AdditiveBlending,
         depthWrite: false,
       });
       geometries.push(ringGeometry);
@@ -128,8 +126,7 @@ export default function OrbitStudy({ className = '' }: OrbitStudyProps) {
       const dotMaterial = new THREE.MeshBasicMaterial({
         color: spec.color,
         transparent: true,
-        opacity: 0.9,
-        blending: THREE.AdditiveBlending,
+        opacity: 0.95,
         depthWrite: false,
       });
       materials.push(dotMaterial);
@@ -173,19 +170,18 @@ export default function OrbitStudy({ className = '' }: OrbitStudyProps) {
         color: spec.color,
         wireframe: true,
         transparent: true,
-        opacity: 0.4,
+        opacity: 0.52,
         depthWrite: false,
       });
       geometries.push(satGeometry);
       materials.push(satMaterial);
       satellite.add(new THREE.Mesh(satGeometry, satMaterial));
 
-      const satRingGeometry = new THREE.TorusGeometry(1.25, 0.008, 6, 64);
+      const satRingGeometry = new THREE.TorusGeometry(1.25, 0.009, 6, 64);
       const satRingMaterial = new THREE.MeshBasicMaterial({
         color: spec.color,
         transparent: true,
-        opacity: 0.34,
-        blending: THREE.AdditiveBlending,
+        opacity: 0.45,
         depthWrite: false,
       });
       geometries.push(satRingGeometry);
@@ -214,10 +210,9 @@ export default function OrbitStudy({ className = '' }: OrbitStudyProps) {
     particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     const particleMaterial = new THREE.PointsMaterial({
       color: secondary,
-      size: 0.025,
+      size: 0.032,
       transparent: true,
-      opacity: 0.45,
-      blending: THREE.AdditiveBlending,
+      opacity: 0.58,
       depthWrite: false,
     });
     geometries.push(particleGeometry);
@@ -225,11 +220,26 @@ export default function OrbitStudy({ className = '' }: OrbitStudyProps) {
     const particles = new THREE.Points(particleGeometry, particleMaterial);
     group.add(particles);
 
-    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0, hover: 0, targetHover: 0, impulse: 0 };
+    const pointer = {
+      x: 0,
+      y: 0,
+      targetX: 0,
+      targetY: 0,
+      hover: 0,
+      targetHover: 0,
+      impulse: 0,
+      scrollProgress: 0,
+      targetScroll: 0,
+    };
     let tiltX = 0;
     let visible = true;
     let disposed = false;
     let frame = 0;
+
+    const handleScroll = () => {
+      const maxScroll = Math.max(window.innerHeight, 1);
+      pointer.targetScroll = Math.min(1.5, Math.max(0, window.scrollY / maxScroll));
+    };
 
     const resize = () => {
       const width = host.clientWidth;
@@ -256,12 +266,15 @@ export default function OrbitStudy({ className = '' }: OrbitStudyProps) {
       pointer.x += (pointer.targetX - pointer.x) * 0.05;
       pointer.y += (pointer.targetY - pointer.y) * 0.05;
       pointer.hover += (pointer.targetHover - pointer.hover) * 0.06;
+      pointer.scrollProgress += (pointer.targetScroll - pointer.scrollProgress) * 0.06;
       pointer.impulse *= 0.94;
 
-      tiltX += (pointer.y * 0.3 - tiltX) * 0.05;
+      tiltX += (pointer.y * 0.3 + pointer.scrollProgress * 0.45 - tiltX) * 0.05;
       group.rotation.x = tiltX;
-      group.rotation.y += 0.002 + pointer.hover * 0.0025 + pointer.impulse * 0.02;
+      group.rotation.y +=
+        0.002 + pointer.hover * 0.0025 + pointer.impulse * 0.02 + pointer.scrollProgress * 0.002;
       group.rotation.z += 0.0004;
+      group.position.y = -pointer.scrollProgress * 0.45;
 
       shell.rotation.y -= 0.003 + pointer.hover * 0.002;
       core.rotation.x += 0.004;
@@ -327,6 +340,8 @@ export default function OrbitStudy({ className = '' }: OrbitStudyProps) {
     host.addEventListener('pointerenter', handlePointerEnter);
     host.addEventListener('pointerleave', handlePointerLeave);
     host.addEventListener('pointerdown', handlePointerDown);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(host);
@@ -352,6 +367,7 @@ export default function OrbitStudy({ className = '' }: OrbitStudyProps) {
       host.removeEventListener('pointerenter', handlePointerEnter);
       host.removeEventListener('pointerleave', handlePointerLeave);
       host.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('scroll', handleScroll);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       geometries.forEach((geometry) => geometry.dispose());
@@ -364,11 +380,11 @@ export default function OrbitStudy({ className = '' }: OrbitStudyProps) {
     <div ref={hostRef} aria-hidden="true" className={`relative ${className}`}>
       {reduced || failed ? (
         <div className="absolute inset-0 grid place-items-center">
-          <span className="absolute left-[6%] top-[32%] h-[34%] w-[34%] rotate-12 rounded-[50%] border border-secondary/20" />
-          <span className="absolute right-[6%] top-[42%] h-[28%] w-[28%] -rotate-12 rounded-[50%] border border-primary/20" />
-          <span className="absolute h-[72%] w-[72%] max-w-[560px] rotate-12 rounded-[50%] border border-primary/25" />
-          <span className="absolute h-[48%] w-[48%] max-w-[360px] -rotate-45 rounded-[50%] border border-secondary/20" />
-          <span className="h-[26%] w-[26%] max-w-[200px] rotate-12 rounded-[50%] border border-primary/70 shadow-[0_0_48px_rgba(236,178,255,0.22)]" />
+          <span className="absolute left-[6%] top-[32%] h-[34%] w-[34%] rotate-12 rounded-[50%] border border-secondary/30" />
+          <span className="absolute right-[6%] top-[42%] h-[28%] w-[28%] -rotate-12 rounded-[50%] border border-primary/25" />
+          <span className="absolute h-[72%] w-[72%] max-w-[560px] rotate-12 rounded-[50%] border border-primary/30" />
+          <span className="absolute h-[48%] w-[48%] max-w-[360px] -rotate-45 rounded-[50%] border border-secondary/30" />
+          <span className="h-[26%] w-[26%] max-w-[200px] rotate-12 rounded-[50%] border border-primary/65 shadow-[0_0_48px_rgba(155,58,42,0.18)]" />
         </div>
       ) : (
         <canvas ref={canvasRef} className="h-full w-full" />

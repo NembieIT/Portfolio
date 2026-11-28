@@ -33,24 +33,24 @@ export default function ShowcaseSection({
       ref={sectionRef}
       id="selected-works"
       aria-labelledby="showcase-heading"
-      className="relative z-10 overflow-hidden border-t border-white/10 px-margin-desktop py-stack-xl"
+      className="relative z-10 overflow-hidden border-t border-black/10 bg-background px-margin-desktop py-stack-xl"
     >
       <span
         aria-hidden="true"
         data-showcase-parallax="0.03"
-        className="showcase-glow pointer-events-none absolute inset-x-0 top-0 h-[460px] opacity-80"
+        className="showcase-glow pointer-events-none absolute inset-x-0 top-0 h-[460px] opacity-85"
       />
       <div className="relative mx-auto flex max-w-container-max flex-col gap-stack-lg">
         <ShowcaseIntro count={projects.length} level={headingLevel} />
         {featured ? (
           <ProjectStory project={featured} index={0} total={projects.length} variant="featured" />
         ) : null}
-        <GalleryRail projects={gallery} />
+        <GalleryRail projects={gallery} totalCount={projects.length} />
         {showViewAll ? (
-          <div className="flex justify-start border-t border-white/10 pt-6">
+          <div className="flex justify-start border-t border-black/10 pt-6">
             <MagneticLink
               to="/work"
-              className="group inline-flex min-h-12 items-center gap-4 bg-immersive-blue px-8 font-label-sm text-label-sm uppercase tracking-[0.2em] text-ink transition-colors duration-300"
+              className="group inline-flex min-h-12 items-center gap-4 bg-primary px-8 font-label-sm text-label-sm uppercase tracking-[0.2em] text-on-primary transition-colors duration-300 hover:bg-primary/90"
             >
               {messages.showcase.viewAll}
               <span aria-hidden="true" className="material-symbols-outlined text-base">

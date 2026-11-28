@@ -4,6 +4,8 @@ import PageTransition from './components/editorial/PageTransition';
 import EditorialFooter from './components/layout/EditorialFooter';
 import Footer from './components/layout/Footer';
 import Header from './components/layout/Header';
+import ScrollProgress from './components/layout/ScrollProgress';
+import ProjectDetailModal from './components/work/ProjectDetailModal';
 import NotFound from './pages/NotFound';
 import Home from './pages/Home';
 import Work from './pages/Work';
@@ -14,6 +16,7 @@ import ClassicWork from './pages/classic/Work';
 import ClassicAbout from './pages/classic/About';
 import ClassicContact from './pages/classic/Contact';
 import { DesignProvider, useDesign } from './ui/DesignContext';
+import { ProjectDetailProvider } from './ui/ProjectDetailContext';
 
 function AppShell() {
   const { design } = useDesign();
@@ -31,6 +34,7 @@ function AppShell() {
 
   return (
     <div data-design={design} className="bg-background font-body-md text-on-background antialiased">
+      <ScrollProgress />
       {isEditorial ? <SmoothScroll /> : null}
       <Header />
       <main id="main" className="w-full pt-20 bg-background">
@@ -41,6 +45,7 @@ function AppShell() {
         )}
       </main>
       {isEditorial ? <EditorialFooter /> : <Footer />}
+      <ProjectDetailModal />
     </div>
   );
 }
@@ -48,7 +53,9 @@ function AppShell() {
 export default function App() {
   return (
     <DesignProvider>
-      <AppShell />
+      <ProjectDetailProvider>
+        <AppShell />
+      </ProjectDetailProvider>
     </DesignProvider>
   );
 }

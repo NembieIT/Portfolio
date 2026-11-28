@@ -7,5 +7,5 @@ export function themeColor(variable: string, fallback: string): Color {
       ? ''
       : window.getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
 
-  return new Color(raw || fallback).convertLinearToSRGB();
+  return new Color(raw || fallback);
 }

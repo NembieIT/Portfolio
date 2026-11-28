@@ -104,17 +104,18 @@ export default function InteractivePortrait({
   const [zoomed, setZoomed] = useState(false);
   const [dragging, setDragging] = useState(false);
 
-  const [{ rotateX, rotateY, scale }, springApi] = useSpring(() => ({
+  const [{ rotateX, rotateY, rotateZ, scale }, springApi] = useSpring(() => ({
     rotateX: 0,
     rotateY: 0,
+    rotateZ: 0,
     scale: 1,
     config: DRAG_CONFIG,
   }));
 
   const transform = to(
-    [rotateX, rotateY, scale],
-    (x: number, y: number, s: number) =>
-      `perspective(1100px) rotateX(${x}deg) rotateY(${y}deg) scale(${s})`,
+    [rotateX, rotateY, rotateZ, scale],
+    (x: number, y: number, z: number, s: number) =>
+      `perspective(1100px) rotateX(${x}deg) rotateY(${y}deg) rotateZ(${z}deg) scale(${s})`,
   );
 
   const setZoom = useCallback(
@@ -124,7 +125,11 @@ export default function InteractivePortrait({
       pointerRef.current.targetHover = active ? 1 : 0;
       pointerRef.current.targetZoom = active ? 1.18 : 1;
       setZoomed(active);
-      void springApi.start({ scale: active ? 1.02 : 1, config: DRAG_CONFIG });
+      void springApi.start({
+        scale: active ? 1.02 : 1,
+        rotateZ: active ? -2 : 0,
+        config: DRAG_CONFIG,
+      });
     },
     [springApi],
   );
@@ -163,8 +168,8 @@ export default function InteractivePortrait({
       uZoom: { value: 1 },
       uGlow: { value: 0 },
       uTime: { value: 0 },
-      uTint: { value: themeColor('--color-primary', '#ecb2ff') },
-      uSparkle: { value: themeColor('--color-secondary', '#d3fbff') },
+      uTint: { value: themeColor('--color-primary', '#9B3A2A') },
+      uSparkle: { value: themeColor('--color-secondary', '#9A7230') },
     };
 
     const geometry = new THREE.PlaneGeometry(2, 2, 24, 24);
@@ -413,7 +418,7 @@ export default function InteractivePortrait({
         }`}
       />
       {failed ? (
-        <span className="absolute bottom-4 left-4 border border-white/20 bg-background/80 px-3 py-2 font-label-sm text-label-sm uppercase tracking-[0.16em] text-outline">
+        <span className="absolute bottom-4 left-4 border border-black/15 bg-background/85 px-3 py-2 font-label-sm text-label-sm uppercase tracking-[0.16em] text-on-surface-variant">
           3D preview unavailable
         </span>
       ) : (
@@ -426,33 +431,33 @@ export default function InteractivePortrait({
         />
       )}
 
-      {/* Cute polish: a soft shine sweep, a glow frame and floating hearts. */}
+      {/* Warm lacquer & gold-leaf hover shimmer, inner frame and floating diamond motifs. */}
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
           zoomed ? 'opacity-100' : 'opacity-0'
         }`}
       >
-        <span className="portrait-shine absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-        <span className="absolute inset-0 border border-primary/70 shadow-[inset_0_0_28px_rgba(236,178,255,0.28)]" />
-        <span className="portrait-float absolute left-[14%] top-[18%] text-2xl text-primary">
-          ♥
+        <span className="portrait-shine absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent" />
+        <span className="absolute inset-0 border-2 border-primary/70 shadow-[inset_0_0_28px_rgba(155,58,42,0.22)]" />
+        <span className="portrait-float absolute left-[14%] top-[18%] text-xl text-primary drop-shadow-sm">
+          ◆
         </span>
         <span
-          className="portrait-float absolute right-[16%] top-[34%] text-xl text-secondary"
+          className="portrait-float absolute right-[16%] top-[34%] text-xl text-secondary drop-shadow-sm"
           style={{ animationDelay: '450ms' }}
         >
           ✦
         </span>
         <span
-          className="portrait-float absolute bottom-[18%] left-[22%] text-lg text-primary"
+          className="portrait-float absolute bottom-[18%] left-[22%] text-base text-secondary drop-shadow-sm"
           style={{ animationDelay: '900ms' }}
         >
-          ♥
+          ◆
         </span>
         <span
           ref={sparkleRef}
-          className="absolute left-0 top-0 text-2xl text-white drop-shadow-[0_0_8px_rgba(236,178,255,0.9)]"
+          className="absolute left-0 top-0 text-2xl text-[#E3C36B] drop-shadow-[0_0_8px_rgba(155,58,42,0.6)]"
         >
           ✦
         </span>
@@ -460,7 +465,7 @@ export default function InteractivePortrait({
 
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute bottom-3 left-3 border border-white/15 bg-background/70 px-3 py-1 font-label-sm text-label-sm uppercase tracking-[0.16em] text-on-surface-variant backdrop-blur-md transition-opacity duration-300 ${
+        className={`pointer-events-none absolute bottom-3 left-3 border border-black/15 bg-background/85 px-3 py-1 font-label-sm text-label-sm uppercase tracking-[0.16em] text-on-surface backdrop-blur-md transition-opacity duration-300 ${
           dragging ? 'opacity-100' : 'opacity-0'
         }`}
       >

@@ -30,7 +30,7 @@ export default function ShaderBackdrop({ showKnot = false }: ShaderBackdropProps
         className={`absolute inset-0 bg-background/55 ${enhanced ? 'backdrop-blur-[6px]' : ''}`}
       />
       {showKnot && enhanced ? (
-        <div className="absolute right-[-10vw] top-[8vh] h-[52vw] max-h-[540px] w-[52vw] max-w-[540px] opacity-30 mix-blend-screen">
+        <div className="absolute right-[-10vw] top-[8vh] h-[52vw] max-h-[540px] w-[52vw] max-w-[540px] opacity-35">
           <Suspense fallback={null}>
             <TorusKnotScene />
           </Suspense>

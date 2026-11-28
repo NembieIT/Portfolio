@@ -1,56 +1,84 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Lumina Noir — Material 3-based dark color tokens */
-  --color-surface: #131313;
-  --color-surface-dim: #131313;
-  --color-surface-bright: #3a3939;
-  --color-surface-container-lowest: #0e0e0e;
-  --color-surface-container-low: #1c1b1b;
-  --color-surface-container: #201f1f;
-  --color-surface-container-high: #2a2a2a;
-  --color-surface-container-highest: #353534;
-  --color-on-surface: #e5e2e1;
-  --color-on-surface-variant: #d4c0d7;
-  --color-inverse-surface: #e5e2e1;
-  --color-inverse-on-surface: #313030;
-  --color-outline: #9d8ba0;
-  --color-outline-variant: #514255;
-  --color-surface-tint: #ecb2ff;
-  --color-primary: #ecb2ff;
-  --color-on-primary: #520071;
-  --color-primary-container: #bd00ff;
-  --color-on-primary-container: #ffffff;
-  --color-inverse-primary: #9900cf;
-  --color-secondary: #d3fbff;
-  --color-on-secondary: #00363a;
-  --color-secondary-container: #00eefc;
-  --color-on-secondary-container: #00686f;
-  --color-tertiary: #c8c6c5;
-  --color-on-tertiary: #313030;
-  --color-tertiary-container: #777676;
-  --color-on-tertiary-container: #ffffff;
-  --color-error: #ffb4ab;
-  --color-on-error: #690005;
-  --color-error-container: #93000a;
-  --color-on-error-container: #ffdad6;
-  --color-primary-fixed: #f8d8ff;
-  --color-primary-fixed-dim: #ecb2ff;
-  --color-on-primary-fixed: #320047;
-  --color-on-primary-fixed-variant: #74009f;
-  --color-secondary-fixed: #7df4ff;
-  --color-secondary-fixed-dim: #00dbe9;
-  --color-on-secondary-fixed: #002022;
-  --color-on-secondary-fixed-variant: #004f54;
-  --color-tertiary-fixed: #e5e2e1;
-  --color-tertiary-fixed-dim: #c8c6c5;
-  --color-on-tertiary-fixed: #1c1b1b;
-  --color-on-tertiary-fixed-variant: #474746;
-  --color-background: #131313;
-  --color-on-background: #e5e2e1;
-  --color-surface-variant: #353534;
+  /* ═══════════════════════════════════════════════════════
+     Lumina Cream — Light editorial theme
+     Inspired by Vietnamese lacquer art & giấy dó warmth
+     ═══════════════════════════════════════════════════════ */
 
-  /* Radius — keep original scale (full is 0.75rem, not a circle) */
+  /* Surface scale — warm ivory tones */
+  --color-surface: #FDFAF5;
+  --color-surface-dim: #EDE5D8;
+  --color-surface-bright: #FFFFFF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F2EAD8;
+  --color-surface-container: #EDE5D8;
+  --color-surface-container-high: #E8DDD0;
+  --color-surface-container-highest: #E0D4C4;
+  --color-on-surface: #1A1008;
+  --color-on-surface-variant: #5A4030;
+  --color-inverse-surface: #1A1008;
+  --color-inverse-on-surface: #F5EDE0;
+  --color-outline: #B89880;
+  --color-outline-variant: #D8C4B0;
+  --color-surface-tint: #9B3A2A;
+  --color-surface-variant: #EDE0CC;
+
+  /* Primary — đỏ son ấm (Vietnamese lacquer red) */
+  --color-primary: #9B3A2A;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #F2C4B0;
+  --color-on-primary-container: #3D0F06;
+  --color-inverse-primary: #F2C4B0;
+
+  /* Secondary — amber / gold */
+  --color-secondary: #9A7230;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #F5DFA0;
+  --color-on-secondary-container: #3A2800;
+
+  /* Tertiary — muted warm brown */
+  --color-tertiary: #7A5C48;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #EDD8C8;
+  --color-on-tertiary-container: #2C180C;
+
+  /* Error */
+  --color-error: #B3261E;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #F9DEDC;
+  --color-on-error-container: #410E0B;
+
+  /* Fixed variants */
+  --color-primary-fixed: #F2C4B0;
+  --color-primary-fixed-dim: #E8A898;
+  --color-on-primary-fixed: #3D0F06;
+  --color-on-primary-fixed-variant: #7A2518;
+  --color-secondary-fixed: #F5DFA0;
+  --color-secondary-fixed-dim: #E8CC80;
+  --color-on-secondary-fixed: #3A2800;
+  --color-on-secondary-fixed-variant: #735418;
+  --color-tertiary-fixed: #EDD8C8;
+  --color-tertiary-fixed-dim: #DFC4B0;
+  --color-on-tertiary-fixed: #2C180C;
+  --color-on-tertiary-fixed-variant: #5A3C2C;
+
+  /* Background */
+  --color-background: #F5EDE0;
+  --color-on-background: #1A1008;
+
+  /* Editorial tokens */
+  --color-paper: #F5EDE0;
+  --color-ink: #1A1008;
+  --color-lacquer-deep: #6E1A17;
+  --color-gold-bright: #E3C36B;
+  --color-accent-red: oklch(0.52 0.17 28);
+
+  /* Immersive Showcase — warm cream highlights */
+  --color-immersive-navy: #EDE0CC;
+  --color-immersive-blue: #9B3A2A;
+
+  /* Radius — keep original scale */
   --radius-sm: 0.125rem;
   --radius: 0.125rem;
   --radius-md: 0.375rem;
@@ -71,14 +99,19 @@
   --spacing-stack-md: 40px;
   --container-container-max: 1440px;
 
-  /* Font families — Be Vietnam Pro has native Vietnamese glyph coverage */
-  --font-display-xl: 'Be Vietnam Pro', system-ui, sans-serif;
-  --font-display-lg: 'Be Vietnam Pro', system-ui, sans-serif;
-  --font-display-lg-mobile: 'Be Vietnam Pro', system-ui, sans-serif;
+  /* Font families */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-editorial: 'Playfair Display', Georgia, serif;
+  --font-serif: 'Lora', Georgia, serif;
+  --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+
+  --font-display-xl: 'Playfair Display', Georgia, serif;
+  --font-display-lg: 'Playfair Display', Georgia, serif;
+  --font-display-lg-mobile: 'Playfair Display', Georgia, serif;
   --font-headline-lg: 'Be Vietnam Pro', system-ui, sans-serif;
   --font-headline-md: 'Be Vietnam Pro', system-ui, sans-serif;
   --font-headline-lg-mobile: 'Be Vietnam Pro', system-ui, sans-serif;
-  --font-body-lg: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-body-lg: 'Lora', 'Be Vietnam Pro', system-ui, sans-serif;
   --font-body-md: 'Be Vietnam Pro', system-ui, sans-serif;
   --font-code-md: 'JetBrains Mono', 'Be Vietnam Pro', ui-monospace, monospace;
   --font-label-sm: 'JetBrains Mono', 'Be Vietnam Pro', ui-monospace, monospace;
@@ -117,38 +150,91 @@
   --text-label-sm--line-height: 100%;
   --text-label-sm--letter-spacing: 0.1em;
   --text-label-sm--font-weight: 500;
-
-  /* Editorial Noir — newsprint inserts on top of the dark base */
-  --color-paper: oklch(0.96 0.018 85);
-  --color-ink: oklch(0.18 0.02 285);
-  --color-accent-red: oklch(0.68 0.19 28);
-  --font-editorial: 'Be Vietnam Pro', ui-serif, Georgia, serif;
-
-  /* Immersive Showcase — navy depth and electric highlights */
-  --color-immersive-navy: oklch(0.16 0.05 265);
-  --color-immersive-blue: oklch(0.72 0.16 255);
 }
 
-/* Static ambient wash behind the showcase. Gradients only — no animated blur. */
+/* Paper texture overlay — warm giấy dó grain */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0.4;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(155, 58, 42, 0.045), transparent 65%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(110, 26, 23, 0.014) 0 2px,
+      transparent 2px 6px
+    );
+}
+
+/* Utility: paper texture class (alias for explicit usage) */
+.paper-texture::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0.4;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(110, 26, 23, 0.014) 0 2px,
+    transparent 2px 6px
+  );
+}
+
+/* Utility: ink border at 10% opacity */
+.border-ink-10 {
+  border-color: rgba(26, 16, 8, 0.1);
+}
+
+/* Corner ornament brackets — inspired by Vietnamese lacquer frames */
+.ornament-corners {
+  position: relative;
+}
+.ornament-corners::before,
+.ornament-corners::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  border-color: rgba(154, 114, 48, 0.65);
+  border-style: solid;
+  z-index: 2;
+}
+.ornament-corners::before {
+  top: -6px;
+  left: -6px;
+  border-width: 1.5px 0 0 1.5px;
+}
+.ornament-corners::after {
+  bottom: -6px;
+  right: -6px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+/* Static ambient wash behind the showcase — warm cream radials */
 .showcase-glow {
   background:
     radial-gradient(
       circle at 14% 18%,
-      color-mix(in oklab, var(--color-primary-container) 26%, transparent),
+      color-mix(in oklab, var(--color-primary-container) 30%, transparent),
       transparent 58%
     ),
     radial-gradient(
       circle at 86% 4%,
-      color-mix(in oklab, var(--color-secondary-container) 22%, transparent),
+      color-mix(in oklab, var(--color-secondary-container) 25%, transparent),
       transparent 52%
     ),
-    linear-gradient(180deg, var(--color-immersive-navy), transparent 78%);
+    linear-gradient(180deg, var(--color-surface-container-low), transparent 78%);
 }
 
-/* Native fallback for the project rail: thin, low-contrast scrollbar and contained scroll chaining. */
+/* Native fallback for the project rail — warm cream scrollbar */
 .showcase-rail {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-immersive-blue) rgb(255 255 255 / 0.08);
+  scrollbar-color: var(--color-primary) rgba(0, 0, 0, 0.08);
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
 }
@@ -158,20 +244,19 @@
 }
 
 .showcase-rail::-webkit-scrollbar-track {
-  background: rgb(255 255 255 / 0.08);
+  background: rgba(0, 0, 0, 0.08);
 }
 
 .showcase-rail::-webkit-scrollbar-thumb {
-  background: var(--color-immersive-blue);
+  background: var(--color-primary);
 }
 
 .showcase-rail:focus-visible {
-  outline: 2px solid var(--color-immersive-blue);
+  outline: 2px solid var(--color-primary);
   outline-offset: -2px;
 }
 
-/* Responsive: pages use px-margin-desktop (80px). Collapse to the mobile margin (24px) below 768px.
-   Utilities compile to var(--spacing-margin-desktop), so this override cascades everywhere. */
+/* Responsive: collapse desktop margin to mobile below 768px */
 @media (max-width: 767px) {
   :root {
     --spacing-margin-desktop: var(--spacing-margin-mobile);
@@ -187,6 +272,7 @@ body {
 body {
   overscroll-behavior: none;
   background-color: var(--color-background);
+  color: var(--color-on-surface);
 }
 
 /* Lenis owns the scroll position; keep native smooth-scroll out of its way. */

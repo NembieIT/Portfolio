@@ -70,7 +70,7 @@ export default function MorphingStory({
 
   if (!enhanced || stages.length === 0) {
     return (
-      <section className="relative z-10 border-y border-white/10 px-margin-desktop py-stack-lg">
+      <section className="relative z-10 border-y border-black/10 px-margin-desktop py-stack-lg">
         <div className="mx-auto grid max-w-container-max grid-cols-1 gap-gutter lg:grid-cols-12">
           <div className="flex flex-col gap-8 lg:col-span-7">
             <span className="font-label-sm text-label-sm uppercase tracking-[0.25em] text-primary">
@@ -79,7 +79,7 @@ export default function MorphingStory({
             {stages.map((stage) => (
               <article
                 key={stage.title}
-                className="flex flex-col gap-2 border-t border-white/10 pt-5"
+                className="flex flex-col gap-2 border-t border-black/10 pt-5"
               >
                 <span className="font-code-md text-code-md uppercase tracking-[0.18em] text-primary">
                   {stage.period}
@@ -96,7 +96,7 @@ export default function MorphingStory({
             alt={portraitAlt}
             loading="lazy"
             decoding="async"
-            className="aspect-[4/5] w-full border border-white/10 object-cover lg:col-span-5"
+            className="aspect-[4/5] w-full border border-black/10 object-cover lg:col-span-5"
           />
         </div>
       </section>
@@ -120,7 +120,7 @@ export default function MorphingStory({
   return (
     <section
       ref={sectionRef}
-      className="relative z-10 min-h-[calc(100vh-5rem)] overflow-hidden border-y border-white/10 bg-background"
+      className="relative z-10 min-h-[calc(100vh-5rem)] overflow-hidden border-y border-black/10 bg-background"
     >
       <div className="mx-auto grid h-[calc(100vh-5rem)] min-h-[640px] max-w-container-max grid-cols-1 items-center gap-gutter px-margin-desktop py-16 lg:grid-cols-12">
         <div className="flex flex-col gap-8 lg:col-span-7">
@@ -159,7 +159,7 @@ export default function MorphingStory({
                 aria-label={item.title}
                 aria-current={index === active ? 'step' : undefined}
                 onClick={() => goTo(index)}
-                className="relative h-2 min-w-11 flex-1 border border-white/20"
+                className="relative h-2 min-w-11 flex-1 border border-black/20"
               >
                 {index === active ? (
                   <motion.span
@@ -182,20 +182,20 @@ export default function MorphingStory({
             >
               <ScrollCue />
             </Suspense>
-            <span className="font-label-sm text-label-sm uppercase tracking-[0.2em] text-outline">
+            <span className="font-label-sm text-label-sm uppercase tracking-[0.2em] text-on-surface-variant">
               {hint}
             </span>
           </div>
         </div>
 
         <div className="relative lg:col-span-5">
-          <div aria-hidden="true" className="absolute -inset-4 rotate-2 border border-white/10" />
+          <div aria-hidden="true" className="absolute -inset-4 rotate-2 border border-secondary/35" />
           <Suspense
             fallback={
               <img
                 src={portraitSrc}
                 alt={portraitAlt}
-                className="relative aspect-[4/5] w-full border border-white/10 object-cover"
+                className="relative aspect-[4/5] w-full border border-black/15 object-cover"
               />
             }
           >
@@ -203,7 +203,7 @@ export default function MorphingStory({
               src={portraitSrc}
               alt={portraitAlt}
               progressRef={progressRef}
-              className="relative border border-white/10"
+              className="relative border border-black/15"
             />
           </Suspense>
         </div>

@@ -35,7 +35,7 @@ export default function HeroOrbit() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/85"
       />
 
-      <div className="pointer-events-none absolute left-0 top-0 flex flex-col gap-1 border-l border-primary/50 pl-4">
+      <div className="pointer-events-none absolute right-0 top-2 hidden flex-col items-end gap-1 border-r border-primary/50 pr-4 text-right sm:flex">
         <span className="font-label-sm text-label-sm uppercase tracking-[0.2em] text-primary">
           {messages.editorial.orbitLabel}
         </span>

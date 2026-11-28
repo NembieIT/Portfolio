@@ -34,7 +34,7 @@ export default function SectionHeading({
           </p>
         </Reveal>
       ) : null}
-      <div aria-hidden="true" className="w-full h-px bg-white/15" />
+      <div aria-hidden="true" className="w-full h-px bg-black/15" />
     </div>
   );
 }

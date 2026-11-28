@@ -42,13 +42,13 @@ export default function Lightbox({ src, alt, caption, closeLabel, onClose }: Lig
         type="button"
         aria-label={closeLabel}
         onClick={onClose}
-        className="absolute inset-0 bg-black/70 backdrop-blur-sm animate-[fade-in_0.25s_ease-out]"
+        className="absolute inset-0 bg-[#1A1008]/65 backdrop-blur-sm animate-[fade-in_0.25s_ease-out]"
       ></button>
       <div
         className="relative w-full max-w-[min(90vw,1280px)] animate-[modal-in_0.25s_ease-out]"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="bg-surface-container-high/95 backdrop-blur-2xl rounded-2xl border border-white/10 shadow-2xl p-3 md:p-4">
+        <div className="bg-surface/95 backdrop-blur-2xl rounded-2xl border border-black/15 shadow-2xl p-3 md:p-4">
           <img
             src={src}
             alt={alt}
@@ -67,7 +67,7 @@ export default function Lightbox({ src, alt, caption, closeLabel, onClose }: Lig
           type="button"
           aria-label={closeLabel}
           onClick={onClose}
-          className="absolute -top-4 -right-4 w-11 h-11 rounded-full bg-surface-container-high border border-white/15 flex items-center justify-center shadow-lg hover:border-primary/50 hover:text-primary transition-colors duration-300"
+          className="absolute -top-4 -right-4 w-11 h-11 rounded-full bg-surface border border-black/15 text-on-surface flex items-center justify-center shadow-lg hover:border-primary hover:text-primary transition-colors duration-300"
         >
           <span className="material-symbols-outlined text-[20px]">close</span>
         </button>

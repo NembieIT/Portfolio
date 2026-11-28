@@ -69,10 +69,10 @@ function TimelineItem({
       {/* Node */}
       <div className="absolute left-4 md:left-1/2 top-1 -translate-x-1/2 z-10">
         <div
-          className={`w-4 h-4 rounded-full border-2 bg-background transition-all duration-700 ${
+          className={`w-3.5 h-3.5 rotate-45 border-2 bg-background transition-all duration-700 ${
             visible
-              ? 'border-primary scale-100 shadow-[0_0_18px_rgba(236,178,255,0.6)]'
-              : 'border-white/30 scale-50'
+              ? 'border-primary bg-primary scale-100 shadow-[0_0_16px_rgba(155,58,42,0.4)]'
+              : 'border-black/25 scale-50'
           }`}
         ></div>
       </div>
@@ -88,12 +88,12 @@ function TimelineItem({
             visible
               ? 'opacity-100 translate-y-0 [transform:rotateX(0deg)]'
               : 'opacity-0 translate-y-10 [transform:rotateX(18deg)]'
-          } bg-surface-container-low/60 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-primary/30 hover:shadow-xl hover:-translate-y-1`}
+          } bg-surface/95 backdrop-blur-md border border-black/10 rounded-2xl p-8 shadow-sm hover:border-primary/40 hover:shadow-xl hover:-translate-y-1`}
         >
           <span className="font-label-sm text-label-sm text-primary uppercase tracking-widest">
             {stage.period}
           </span>
-          <h3 className="font-headline-md text-headline-md text-on-background leading-tight mt-3">
+          <h3 className="font-editorial text-headline-md text-on-background leading-tight mt-3">
             {stage.title}
           </h3>
           <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed mt-3">
@@ -104,7 +104,7 @@ function TimelineItem({
               type="button"
               aria-label={`${stage.title} — ${viewFullImageLabel}`}
               onClick={onOpenImage}
-              className="group/img relative mt-6 w-full rounded-xl overflow-hidden border border-white/10 transition-colors duration-500 cursor-zoom-in text-left"
+              className="group/img relative mt-6 w-full rounded-xl overflow-hidden border border-black/10 transition-colors duration-500 cursor-zoom-in text-left"
             >
               <img
                 src={image}
@@ -112,8 +112,8 @@ function TimelineItem({
                 loading="lazy"
                 className="w-full max-h-72 object-cover object-top"
               />
-              <span className="absolute inset-0 flex items-center justify-center bg-background/40 opacity-0 group-hover/img:opacity-100 group-focus-visible/img:opacity-100 transition-opacity duration-300">
-                <span className="w-12 h-12 rounded-full bg-primary/90 text-on-primary flex items-center justify-center shadow-xl backdrop-blur-md">
+              <span className="absolute inset-0 flex items-center justify-center bg-[#1A1008]/35 opacity-0 group-hover/img:opacity-100 group-focus-visible/img:opacity-100 transition-opacity duration-300">
+                <span className="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-xl">
                   <span className="material-symbols-outlined text-[24px]">zoom_in</span>
                 </span>
               </span>
@@ -179,7 +179,7 @@ export default function About() {
               {messages.skills.slice(0, 5).map((skill) => (
                 <span
                   key={skill}
-                  className="px-3 py-1 bg-surface-container-high rounded-full font-code-md text-code-md text-on-surface border border-white/5"
+                  className="px-3 py-1 bg-surface rounded-full font-code-md text-code-md text-on-surface border border-black/15"
                 >
                   {skill}
                 </span>
@@ -195,18 +195,18 @@ export default function About() {
           className="w-full md:w-2/5 flex justify-center md:justify-end"
         >
           <div className="relative w-full max-w-[380px]">
-            <div className="absolute -inset-4 bg-gradient-to-br from-primary/25 via-secondary/15 to-transparent rounded-[2rem] blur-2xl pointer-events-none"></div>
-            <div className="relative rounded-2xl overflow-hidden border border-white/10 aspect-[4/5]">
+            <div className="absolute -inset-4 bg-gradient-to-br from-primary/15 via-secondary/15 to-transparent rounded-[2rem] blur-2xl pointer-events-none"></div>
+            <div className="relative rounded-2xl overflow-hidden border border-black/15 aspect-[4/5] shadow-lg">
               <img
                 src={portraitImg}
                 alt="Mai Tiến Dũng — full-stack developer"
                 className="w-full h-full object-cover"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1A1008]/55 via-transparent to-transparent"></div>
             </div>
-            <div className="absolute -bottom-6 left-6 right-6 bg-surface-container-high/90 backdrop-blur-xl border border-white/10 rounded-xl p-4 flex items-center gap-4">
-              <span className="material-symbols-outlined text-secondary-fixed-dim">school</span>
+            <div className="absolute -bottom-6 left-6 right-6 bg-surface/95 backdrop-blur-xl border border-black/10 rounded-xl p-4 flex items-center gap-4 shadow-md">
+              <span className="material-symbols-outlined text-primary">school</span>
               <div>
                 <p className="font-label-sm text-label-sm text-on-surface uppercase tracking-widest">
                   {aboutPage.education.school}
@@ -222,7 +222,7 @@ export default function About() {
       </section>
 
       {/* 3D Timeline */}
-      <section className="relative px-margin-desktop py-stack-xl z-10 border-t border-white/5">
+      <section className="relative px-margin-desktop py-stack-xl z-10 border-t border-black/10 bg-surface-container">
         <div className="max-w-container-max mx-auto">
           <Reveal className="flex flex-col gap-4 mb-stack-lg">
             <div className="font-label-sm text-label-sm text-primary uppercase tracking-[0.2em] flex items-center gap-4">
@@ -231,8 +231,8 @@ export default function About() {
             </div>
           </Reveal>
           <div className="relative">
-            <div className="hidden md:block absolute left-1/2 top-2 bottom-2 w-px -translate-x-1/2 bg-gradient-to-b from-primary/60 via-white/15 to-transparent"></div>
-            <div className="md:hidden absolute left-4 top-2 bottom-2 w-px bg-gradient-to-b from-primary/60 via-white/15 to-transparent"></div>
+            <div className="hidden md:block absolute left-1/2 top-2 bottom-2 w-px -translate-x-1/2 bg-gradient-to-b from-primary/65 via-secondary/45 to-transparent"></div>
+            <div className="md:hidden absolute left-4 top-2 bottom-2 w-px bg-gradient-to-b from-primary/65 via-secondary/45 to-transparent"></div>
             <div className="flex flex-col gap-12 md:gap-16">
               {aboutPage.timeline.stages.map((stage, index) => (
                 <TimelineItem
@@ -250,9 +250,9 @@ export default function About() {
       </section>
 
       {/* Toolkit + Languages */}
-      <section className="relative px-margin-desktop py-stack-xl z-10 border-t border-white/5">
+      <section className="relative px-margin-desktop py-stack-xl z-10 border-t border-black/10">
         <div className="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-gutter">
-          <Reveal className="bg-surface-container-low/60 backdrop-blur-xl border border-white/10 rounded-2xl p-10">
+          <Reveal className="bg-surface/95 backdrop-blur-md border border-black/10 rounded-2xl p-10 shadow-sm">
             <h2 className="font-headline-md text-headline-md text-on-background mb-8">
               {aboutPage.toolkit.title}
             </h2>
@@ -266,7 +266,7 @@ export default function About() {
                     {TOOLKIT[key].map((tool) => (
                       <span
                         key={tool}
-                        className={`px-4 py-2 bg-surface-container-high rounded-full font-code-md text-code-md text-on-surface border border-white/5 border-l ${accent} hover:border-l-secondary transition-colors cursor-default`}
+                        className={`px-4 py-2 bg-surface-container-low rounded-full font-code-md text-code-md text-on-surface border border-black/10 border-l-2 ${accent} hover:border-l-secondary transition-colors cursor-default`}
                       >
                         {tool}
                       </span>
@@ -280,7 +280,7 @@ export default function About() {
           <div className="flex flex-col gap-gutter">
             <Reveal
               delay={100}
-              className="bg-surface-container-low/60 backdrop-blur-xl border border-white/10 rounded-2xl p-10"
+              className="bg-surface/95 backdrop-blur-md border border-black/10 rounded-2xl p-10 shadow-sm"
             >
               <h2 className="font-headline-md text-headline-md text-on-background mb-8">
                 {aboutPage.languages.title}
@@ -291,7 +291,7 @@ export default function About() {
                     <span className="font-body-lg text-body-lg text-on-surface">
                       {language.name}
                     </span>
-                    <span className="px-3 py-1 bg-surface-container-high rounded-full font-code-md text-code-md text-primary border border-white/5">
+                    <span className="px-3 py-1 bg-surface-container-low rounded-full font-code-md text-code-md text-primary border border-black/10">
                       {language.level}
                     </span>
                   </div>
@@ -300,14 +300,14 @@ export default function About() {
             </Reveal>
             <Reveal
               delay={200}
-              className="flex flex-col gap-4 bg-surface-container-low/60 backdrop-blur-xl border border-white/10 rounded-2xl p-10"
+              className="flex flex-col gap-4 bg-surface/95 backdrop-blur-md border border-black/10 rounded-2xl p-10 shadow-sm"
             >
               <span className="font-label-sm text-label-sm text-on-surface uppercase tracking-widest">
                 {aboutPage.certificates.title}
               </span>
               {[aboutPage.certificates.ux, aboutPage.certificates.use].map((cert) => (
                 <div key={cert} className="flex items-center gap-4">
-                  <span className="material-symbols-outlined text-secondary-fixed-dim text-[20px]">
+                  <span className="material-symbols-outlined text-primary text-[20px]">
                     verified
                   </span>
                   <span className="font-body-md text-body-md text-on-surface-variant">{cert}</span>
@@ -319,15 +319,14 @@ export default function About() {
       </section>
 
       {/* Vision */}
-      <section className="relative px-margin-desktop py-stack-xl z-10 border-t border-white/5">
+      <section className="relative px-margin-desktop py-stack-xl z-10 border-t border-black/10">
         <div className="max-w-container-max mx-auto">
-          <Reveal className="bg-gradient-to-r from-surface-container to-surface/20 p-10 md:p-12 rounded-2xl border border-white/5 relative overflow-hidden">
-            <div className="absolute inset-0 bg-primary/5"></div>
+          <Reveal className="bg-[#6E1A17] p-10 md:p-12 rounded-2xl border border-secondary/30 relative overflow-hidden shadow-lg">
             <div className="relative z-10 flex flex-col md:flex-row gap-8 items-center justify-between">
-              <h2 className="font-headline-md text-headline-md text-on-background">
+              <h2 className="font-editorial text-headline-md text-[#E3C36B]">
                 {aboutPage.vision.title}
               </h2>
-              <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+              <p className="font-body-lg text-body-lg text-[#F5EDE0]/90 max-w-2xl leading-relaxed">
                 {aboutPage.vision.text}
               </p>
             </div>

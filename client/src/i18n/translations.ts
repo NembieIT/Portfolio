@@ -49,9 +49,18 @@ export const translations = {
     },
     workCard: {
       viewProject: 'View project',
+      viewDetails: 'Details',
       visitSite: 'Visit site',
       viewGithub: 'View GitHub',
       viewDemo: 'Live Demo',
+    },
+    projectModal: {
+      overviewTab: 'Overview',
+      processTab: 'Process & Architecture',
+      highlightsLabel: 'What I contributed to the project',
+      architectureLabel: 'Tech & Architecture',
+      focusLabel: 'Focus & Scope',
+      closeLabel: 'Close details',
     },
     showcase: {
       introLabel: 'Archive / 2026',
@@ -263,9 +272,18 @@ export const translations = {
     },
     workCard: {
       viewProject: 'Xem dự án',
+      viewDetails: 'Chi tiết',
       visitSite: 'Truy cập trang',
       viewGithub: 'Xem GitHub',
       viewDemo: 'Xem Demo',
+    },
+    projectModal: {
+      overviewTab: 'Tổng quan',
+      processTab: 'Quy trình & Kiến trúc',
+      highlightsLabel: 'Những gì tôi đóng góp trong dự án',
+      architectureLabel: 'Công nghệ & Kiến trúc',
+      focusLabel: 'Trọng tâm & Phạm vi',
+      closeLabel: 'Đóng chi tiết',
     },
     showcase: {
       introLabel: 'Kho lưu trữ / 2026',

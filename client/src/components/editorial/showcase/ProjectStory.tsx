@@ -28,7 +28,7 @@ export default function ProjectStory({
 
   if (featured) {
     return (
-      <article className="grid grid-cols-1 gap-gutter lg:grid-cols-12 lg:items-center">
+      <article className="group grid grid-cols-1 gap-gutter lg:grid-cols-12 lg:items-center">
         <div
           className={`relative ${
             reverse ? 'lg:col-start-6 lg:row-start-1' : 'lg:col-start-1'
@@ -36,12 +36,12 @@ export default function ProjectStory({
         >
           <span
             aria-hidden="true"
-            className="absolute -inset-4 hidden rotate-1 border border-primary/20 lg:block"
+            className="absolute -inset-4 hidden rotate-1 border border-secondary/35 transition-transform duration-500 group-hover:rotate-0 lg:block"
           />
-          <div data-showcase-parallax="0.06">
+          <div data-showcase-parallax="0.06" className="ornament-corners">
             <div
               data-showcase-reveal
-              className="relative aspect-[16/11] overflow-hidden border border-white/10 bg-immersive-navy"
+              className="relative aspect-[16/11] overflow-hidden border border-black/15 bg-surface-container shadow-lg"
             >
               <TiltCard className="relative h-full w-full">
                 <img
@@ -51,14 +51,15 @@ export default function ProjectStory({
                   height={1100}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A1008]/65 via-transparent to-transparent"
                 />
-                <span className="absolute left-5 top-5 border border-white/30 bg-background/70 px-3 py-2 font-label-sm text-label-sm uppercase tracking-[0.18em] text-on-background backdrop-blur-sm">
-                  {messages.showcase.featuredLabel}
+                <span className="pointer-events-none absolute inset-0 transition-shadow duration-300 group-hover:shadow-[inset_0_0_0_3px_var(--color-primary)]" />
+                <span className="absolute left-5 top-5 border border-secondary/50 bg-[#6E1A17] px-3.5 py-2 font-label-sm text-label-sm uppercase tracking-[0.18em] text-[#E3C36B] shadow-md">
+                  ◆ {messages.showcase.featuredLabel}
                 </span>
               </TiltCard>
             </div>
@@ -78,11 +79,11 @@ export default function ProjectStory({
 
   if (compact) {
     return (
-      <article className="h-[92%] max-h-[680px] w-[min(82vw,1160px)] shrink-0 border-t border-white/10 pt-5">
+      <article className="group h-[92%] max-h-[680px] w-[min(82vw,1160px)] shrink-0 border-t border-black/15 pt-5">
         <div className="grid h-full grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] gap-8">
           <figure
             data-showcase-reveal
-            className={`relative h-full overflow-hidden border border-white/10 bg-immersive-navy ${
+            className={`relative h-full overflow-hidden border border-black/15 bg-surface-container shadow-md ${
               reverse ? 'order-2' : ''
             }`}
           >
@@ -92,12 +93,12 @@ export default function ProjectStory({
                 alt={project.alt}
                 width={1200}
                 height={1500}
-                loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
+              <span className="pointer-events-none absolute inset-0 transition-shadow duration-300 group-hover:shadow-[inset_0_0_0_3px_var(--color-primary)]" />
             </TiltCard>
-            <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 line-clamp-2 bg-gradient-to-t from-background/90 via-background/60 to-transparent px-5 pb-4 pt-12 font-label-sm text-label-sm leading-relaxed text-on-background">
+            <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 line-clamp-2 bg-gradient-to-t from-[#1A1008]/90 via-[#1A1008]/55 to-transparent px-5 pb-4 pt-12 font-label-sm text-label-sm leading-relaxed text-[#FDFAF5]">
               {project.alt}
             </figcaption>
           </figure>
@@ -110,11 +111,11 @@ export default function ProjectStory({
   }
 
   return (
-    <article className="grid w-[min(90vw,840px)] shrink-0 snap-start grid-cols-1 gap-5 border-t border-white/10 pt-5 sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)] sm:gap-8">
+    <article className="group grid w-[min(90vw,840px)] shrink-0 snap-start grid-cols-1 gap-5 border-t border-black/15 pt-5 sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)] sm:gap-8">
       <div data-showcase-parallax="0.04" className={reverse ? 'sm:order-2' : ''}>
         <figure
           data-showcase-reveal
-          className="relative aspect-[4/5] overflow-hidden border border-white/10 bg-immersive-navy"
+          className="relative aspect-[4/5] overflow-hidden border border-black/15 bg-surface-container shadow-md"
         >
           <TiltCard className="relative h-full w-full">
             <img
@@ -122,12 +123,12 @@ export default function ProjectStory({
               alt={project.alt}
               width={1200}
               height={1500}
-              loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
+            <span className="pointer-events-none absolute inset-0 transition-shadow duration-300 group-hover:shadow-[inset_0_0_0_3px_var(--color-primary)]" />
           </TiltCard>
-          <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 line-clamp-2 bg-gradient-to-t from-background/90 via-background/60 to-transparent px-4 pb-3 pt-10 font-label-sm text-label-sm leading-relaxed text-on-background">
+          <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 line-clamp-2 bg-gradient-to-t from-[#1A1008]/90 via-[#1A1008]/55 to-transparent px-4 pb-3 pt-10 font-label-sm text-label-sm leading-relaxed text-[#FDFAF5]">
             {project.alt}
           </figcaption>
         </figure>

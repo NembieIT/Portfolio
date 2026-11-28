@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { prefersReducedMotion } from '../../animations/motion';
+import { themeColor } from './themeColor';
 
-/** STITCH_THREEJS_START:ANIMATION_3 — wireframe torus knot with mouse parallax (logic preserved verbatim). */
+/** Wireframe lacquer-red & antique-gold torus knot with mouse & scroll parallax. */
 export default function TorusKnotScene() {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -20,23 +21,35 @@ export default function TorusKnotScene() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(renderer.domElement);
 
-    // Artistic Abstract Geometry (Wireframe Torus Knot)
-    const geometry = new THREE.TorusKnotGeometry(10, 3, 100, 16);
+    const primaryColor = themeColor('--color-primary', '#9B3A2A');
+    const goldColor = themeColor('--color-secondary', '#9A7230');
+
+    // Sculptural Wireframe Torus Knot
+    const geometry = new THREE.TorusKnotGeometry(10, 2.8, 120, 18);
     const material = new THREE.MeshPhongMaterial({
-      color: 0xbd00ff,
+      color: primaryColor,
       wireframe: true,
       transparent: true,
-      opacity: 0.4,
-      shininess: 100,
+      opacity: 0.42,
+      shininess: 80,
     });
     const mesh = new THREE.Mesh(geometry, material);
     scene.add(mesh);
 
-    // Lights
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+    const haloGeometry = new THREE.TorusGeometry(15.5, 0.08, 8, 96);
+    const haloMaterial = new THREE.MeshBasicMaterial({
+      color: goldColor,
+      transparent: true,
+      opacity: 0.35,
+    });
+    const haloMesh = new THREE.Mesh(haloGeometry, haloMaterial);
+    haloMesh.rotation.x = Math.PI * 0.35;
+    scene.add(haloMesh);
+
+    const ambientLight = new THREE.AmbientLight(0xfff7e8, 0.9);
     scene.add(ambientLight);
 
-    const pointLight = new THREE.PointLight(0xbd00ff, 1);
+    const pointLight = new THREE.PointLight(primaryColor, 1.4);
     pointLight.position.set(20, 20, 20);
     scene.add(pointLight);
 
@@ -44,10 +57,15 @@ export default function TorusKnotScene() {
 
     let mouseX = 0;
     let mouseY = 0;
+    let scrollFactor = 0;
 
     const onMouseMove = (event: MouseEvent) => {
       mouseX = event.clientX / window.innerWidth - 0.5;
       mouseY = event.clientY / window.innerHeight - 0.5;
+    };
+
+    const onScroll = () => {
+      scrollFactor = Math.min(2, window.scrollY / Math.max(window.innerHeight, 1));
     };
 
     const onResize = () => {
@@ -59,6 +77,7 @@ export default function TorusKnotScene() {
     };
 
     window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
 
     let animationFrameId = 0;
@@ -67,12 +86,14 @@ export default function TorusKnotScene() {
     function animate() {
       if (shouldAnimate) animationFrameId = requestAnimationFrame(animate);
 
-      mesh.rotation.x += 0.005;
+      mesh.rotation.x += 0.004 + scrollFactor * 0.002;
       mesh.rotation.y += 0.005;
+      haloMesh.rotation.z -= 0.002;
+      haloMesh.rotation.y += 0.0015;
 
-      // Subtle reaction to mouse
       mesh.position.x += (mouseX * 5 - mesh.position.x) * 0.05;
       mesh.position.y += (-mouseY * 5 - mesh.position.y) * 0.05;
+      haloMesh.position.copy(mesh.position);
 
       renderer.render(scene, camera);
     }
@@ -81,9 +102,12 @@ export default function TorusKnotScene() {
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
-      mesh.geometry.dispose();
+      geometry.dispose();
       material.dispose();
+      haloGeometry.dispose();
+      haloMaterial.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     };

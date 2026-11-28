@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ENHANCED_MOTION_QUERY } from '../animations/motion';
 import { useMediaQuery } from '../animations/useMediaQuery';
 import Lightbox from '../components/common/Lightbox';
@@ -39,9 +40,9 @@ export default function About() {
   const lightboxSrc = lightboxIndex !== null ? TIMELINE_IMAGES[lightboxIndex] : undefined;
 
   return (
-    <div className="relative w-full">
+    <div className="relative w-full bg-background">
       <Hero />
-      <section className="border-t border-white/10 px-margin-desktop py-stack-xl">
+      <section className="border-t border-black/10 bg-surface-container px-margin-desktop py-stack-xl">
         <div className="mx-auto max-w-container-max">
           <SectionHeading
             kicker={messages.editorial.notesKicker}
@@ -75,14 +76,20 @@ export default function About() {
 
 /** Plain image on touch devices and with reduced motion — no WebGL download. */
 function PortraitFallback({ alt }: { alt: string }) {
+  const reduced = useReducedMotion();
   return (
-    <img
-      src={portraitImg}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      className="relative aspect-[4/5] w-full border border-white/10 object-cover"
-    />
+    <motion.div
+      whileHover={reduced ? undefined : { rotate: -3, scale: 1.01 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+    >
+      <img
+        src={portraitImg}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        className="relative aspect-[4/5] w-full rounded-[15px] border border-black/15 object-cover shadow-md"
+      />
+    </motion.div>
   );
 }
 
@@ -98,7 +105,7 @@ function Hero() {
         <div className="flex flex-col gap-8 lg:col-span-7">
           <Reveal>
             <span className="font-label-sm text-label-sm uppercase tracking-[0.25em] text-primary">
-              {aboutPage.kicker}
+              ◆ {aboutPage.kicker}
             </span>
           </Reveal>
           <Reveal delay={90}>
@@ -112,11 +119,11 @@ function Hero() {
             </p>
           </Reveal>
           <Reveal delay={260}>
-            <div className="flex flex-wrap gap-2 border-t border-white/10 pt-6">
+            <div className="flex flex-wrap gap-2 border-t border-black/10 pt-6">
               {messages.skills.slice(0, 5).map((skill) => (
                 <span
                   key={skill}
-                  className="border border-white/15 px-3 py-1 font-code-md text-code-md text-on-surface-variant"
+                  className="border border-secondary/35 bg-surface px-3 py-1.5 font-code-md text-code-md text-on-surface"
                 >
                   {skill}
                 </span>
@@ -124,26 +131,26 @@ function Hero() {
             </div>
           </Reveal>
         </div>
-        <Reveal delay={150} variant="scale" className="relative lg:col-span-5">
-          <div aria-hidden="true" className="absolute -inset-4 rotate-3 border border-white/15" />
+        <Reveal delay={150} variant="scale" className="ornament-corners relative lg:col-span-5">
+          <div aria-hidden="true" className="absolute -inset-4 rotate-3 border border-secondary/40" />
           {enhanced ? (
             <Suspense fallback={<PortraitFallback alt={portraitAlt} />}>
               <InteractivePortrait
                 src={portraitImg}
                 alt={portraitAlt}
-                hint={messages.editorial.portraitHint}
+                hint={messages.editorial.explorePortrait}
                 rotatingLabel={messages.editorial.rotatingPortrait}
-                className="border border-white/10"
+                className="rounded-[15px] border border-black/15 shadow-lg"
               />
             </Suspense>
           ) : (
             <PortraitFallback alt={portraitAlt} />
           )}
-          <span className="mt-4 block font-label-sm text-label-sm uppercase tracking-[0.16em] text-outline">
+          <span className="mt-4 block font-label-sm text-label-sm uppercase tracking-[0.16em] text-on-surface-variant">
             {messages.editorial.portraitHint}
           </span>
-          <div className="flex flex-col gap-1 border-t border-white/15 pt-4 font-label-sm text-label-sm uppercase tracking-[0.16em] text-outline">
-            <span className="text-primary">{aboutPage.education.school}</span>
+          <div className="mt-2 flex flex-col gap-1 border-t border-black/15 pt-4 font-label-sm text-label-sm uppercase tracking-[0.16em] text-on-surface-variant">
+            <span className="font-semibold text-primary">{aboutPage.education.school}</span>
             <span>
               {aboutPage.education.degree} ·{' '}
               {locale === 'vi' ? 'Cần Thơ, Việt Nam' : 'Cần Thơ, Vietnam'}
@@ -173,8 +180,13 @@ function Toolkit() {
             <Reveal
               key={key}
               delay={index * 100}
-              className="flex flex-col gap-5 border-t border-primary/50 pt-6"
+              className="group relative flex flex-col gap-5 border border-black/10 bg-surface p-7 shadow-sm transition-shadow duration-300 hover:border-primary/40 hover:shadow-md"
             >
+              {/* Lacquer red top accent bar inspired by huynguyentony.com */}
+              <span
+                aria-hidden="true"
+                className="absolute left-0 top-0 h-[3px] w-12 bg-primary transition-all duration-300 group-hover:w-20"
+              />
               <h3 className="font-label-sm text-label-sm uppercase tracking-[0.2em] text-on-background">
                 {title}
               </h3>
@@ -182,7 +194,7 @@ function Toolkit() {
                 {TOOLKIT[key].map((tool) => (
                   <span
                     key={tool}
-                    className="border border-white/15 bg-surface-container-low/60 px-3 py-2 font-code-md text-code-md text-on-surface-variant"
+                    className="border border-secondary/30 bg-surface-container-low px-3 py-2 font-code-md text-code-md text-on-surface transition-colors duration-200 hover:border-primary hover:text-primary"
                   >
                     {tool}
                   </span>
@@ -206,30 +218,32 @@ function MarginNotes() {
   ];
 
   return (
-    <section className="border-t border-white/10 px-margin-desktop py-stack-xl">
+    <section className="border-t border-black/10 bg-surface-container px-margin-desktop py-stack-xl">
       <div className="mx-auto grid max-w-container-max grid-cols-1 gap-gutter lg:grid-cols-2">
-        <Reveal className="flex flex-col gap-6 border-t border-white/15 pt-6">
+        <Reveal className="flex flex-col gap-6 border-t-2 border-primary/70 pt-6">
           <h2 className="font-label-sm text-label-sm uppercase tracking-[0.2em] text-primary">
-            {aboutPage.languages.title}
+            ◆ {aboutPage.languages.title}
           </h2>
           {languages.map((language) => (
             <div
               key={language.name}
-              className="flex items-center justify-between border-b border-white/10 pb-4"
+              className="flex items-center justify-between border-b border-black/10 pb-4"
             >
               <span className="font-body-lg text-body-lg text-on-surface">{language.name}</span>
-              <span className="font-code-md text-code-md text-primary">{language.level}</span>
+              <span className="font-code-md text-code-md font-medium text-primary">
+                {language.level}
+              </span>
             </div>
           ))}
         </Reveal>
-        <Reveal delay={120} className="flex flex-col gap-6 border-t border-white/15 pt-6">
+        <Reveal delay={120} className="flex flex-col gap-6 border-t-2 border-secondary/70 pt-6">
           <h2 className="font-label-sm text-label-sm uppercase tracking-[0.2em] text-primary">
-            {aboutPage.certificates.title}
+            ◆ {aboutPage.certificates.title}
           </h2>
           {[aboutPage.certificates.ux, aboutPage.certificates.use].map((certificate) => (
             <div
               key={certificate}
-              className="flex items-center gap-4 border-b border-white/10 pb-4 font-body-lg text-body-lg text-on-surface"
+              className="flex items-center gap-4 border-b border-black/10 pb-4 font-body-lg text-body-lg text-on-surface"
             >
               <span className="material-symbols-outlined text-primary">verified</span>
               <span>{certificate}</span>
@@ -245,18 +259,18 @@ function Vision() {
   const { messages } = useLanguage();
 
   return (
-    <section className="bg-paper px-margin-desktop py-stack-xl text-ink">
+    <section className="bg-[#6E1A17] px-margin-desktop py-stack-xl text-[#F5EDE0]">
       <div className="mx-auto grid max-w-container-max grid-cols-1 gap-gutter lg:grid-cols-12">
         <Reveal className="lg:col-span-4">
-          <span className="font-label-sm text-label-sm uppercase tracking-[0.25em]">
-            {messages.editorial.visionKicker}
+          <span className="font-label-sm text-label-sm uppercase tracking-[0.25em] text-[#E3C36B]">
+            ◆ {messages.editorial.visionKicker}
           </span>
         </Reveal>
         <Reveal delay={100} className="flex flex-col gap-8 lg:col-span-8">
-          <h2 className="font-editorial text-[clamp(2.25rem,5vw,4.5rem)] leading-[0.98]">
+          <h2 className="font-editorial text-[clamp(2.25rem,5vw,4.5rem)] leading-[0.98] text-[#F5EDE0]">
             {messages.aboutPage.vision.title}
           </h2>
-          <p className="max-w-2xl font-body-lg text-body-lg leading-relaxed text-ink/80">
+          <p className="max-w-2xl font-body-lg text-body-lg leading-relaxed text-[#F5EDE0]/85">
             {messages.aboutPage.vision.text}
           </p>
         </Reveal>

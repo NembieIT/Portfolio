@@ -26,8 +26,8 @@ export default function TimelineTree({
 }: TimelineTreeProps) {
   return (
     <div className="relative">
-      <div className="hidden md:block absolute left-1/2 top-2 bottom-2 w-px -translate-x-1/2 bg-gradient-to-b from-primary/60 via-white/15 to-transparent" />
-      <div className="md:hidden absolute left-4 top-2 bottom-2 w-px bg-gradient-to-b from-primary/60 via-white/15 to-transparent" />
+      <div className="hidden md:block absolute left-1/2 top-2 bottom-2 w-px -translate-x-1/2 bg-gradient-to-b from-primary/65 via-secondary/45 to-transparent" />
+      <div className="md:hidden absolute left-4 top-2 bottom-2 w-px bg-gradient-to-b from-primary/65 via-secondary/45 to-transparent" />
       <div className="flex flex-col gap-12 md:gap-16">
         {stages.map((stage, index) => (
           <TimelineItem
@@ -86,13 +86,13 @@ function TimelineItem({
 
   return (
     <div ref={ref} className="relative items-center md:grid md:grid-cols-2 md:gap-gutter">
-      {/* Node */}
-      <div className="absolute left-4 md:left-1/2 top-1 -translate-x-1/2 z-10">
+      {/* Diamond Node (huynguyentony-inspired) */}
+      <div className="absolute left-4 md:left-1/2 top-2 -translate-x-1/2 z-10">
         <div
-          className={`w-4 h-4 rounded-full border-2 bg-background transition-all duration-700 motion-reduce:transition-none ${
+          className={`w-3.5 h-3.5 rotate-45 border-2 bg-background transition-all duration-700 motion-reduce:transition-none ${
             visible
-              ? 'border-primary scale-100 shadow-[0_0_18px_rgba(236,178,255,0.6)]'
-              : 'border-white/30 scale-50'
+              ? 'border-primary bg-primary scale-100 shadow-[0_0_16px_rgba(155,58,42,0.4)]'
+              : 'border-black/25 scale-50'
           }`}
         />
       </div>
@@ -104,16 +104,20 @@ function TimelineItem({
         }`}
       >
         <div
-          className={`group transition-all duration-1000 ease-out motion-reduce:transition-none ${
+          className={`group relative overflow-hidden transition-all duration-1000 ease-out motion-reduce:transition-none ${
             visible
               ? 'opacity-100 translate-y-0 [transform:rotateX(0deg)]'
               : 'opacity-0 translate-y-10 [transform:rotateX(18deg)]'
-          } bg-surface-container-low/60 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-primary/30 hover:shadow-xl hover:-translate-y-1`}
+          } bg-surface/90 backdrop-blur-md border border-black/10 rounded-xl p-8 shadow-sm hover:border-primary/40 hover:shadow-xl hover:-translate-y-1`}
         >
+          <span
+            aria-hidden="true"
+            className="absolute left-0 top-0 h-[3px] w-12 bg-primary transition-all duration-300 group-hover:w-20"
+          />
           <span className="font-label-sm text-label-sm text-primary uppercase tracking-widest">
             {stage.period}
           </span>
-          <h3 className="font-headline-md text-headline-md text-on-background leading-tight mt-3">
+          <h3 className="font-editorial text-headline-md text-on-background leading-tight mt-3">
             {stage.title}
           </h3>
           <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed mt-3">
@@ -124,16 +128,16 @@ function TimelineItem({
               type="button"
               aria-label={`${stage.title} — ${viewImageLabel}`}
               onClick={onOpenImage}
-              className="group/img relative mt-6 w-full rounded-xl overflow-hidden border border-white/10 transition-colors duration-500 cursor-zoom-in text-left"
+              className="group/img relative mt-6 w-full rounded-lg overflow-hidden border border-black/10 transition-colors duration-500 cursor-zoom-in text-left"
             >
               <img
                 src={image}
                 alt=""
                 loading="lazy"
-                className="w-full max-h-72 object-cover object-top"
+                className="w-full max-h-72 object-cover object-top transition-transform duration-500 group-hover/img:scale-[1.03]"
               />
-              <span className="absolute inset-0 flex items-center justify-center bg-background/40 opacity-0 group-hover/img:opacity-100 group-focus-visible/img:opacity-100 transition-opacity duration-300">
-                <span className="w-12 h-12 rounded-full bg-primary/90 text-on-primary flex items-center justify-center shadow-xl backdrop-blur-md">
+              <span className="absolute inset-0 flex items-center justify-center bg-[#1A1008]/35 opacity-0 group-hover/img:opacity-100 group-focus-visible/img:opacity-100 transition-opacity duration-300">
+                <span className="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-xl">
                   <span className="material-symbols-outlined text-[24px]">zoom_in</span>
                 </span>
               </span>

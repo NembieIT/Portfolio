@@ -73,7 +73,7 @@ export default function HorizontalProjects({
   const cards = projects.length > 0 ? projects : EMPTY_PROJECTS;
 
   return (
-    <section ref={sectionRef} className="relative z-10 border-t border-white/10 py-stack-lg">
+    <section ref={sectionRef} className="relative z-10 border-t border-black/10 py-stack-lg">
       <div className="mx-auto max-w-container-max px-margin-desktop">
         <span className="font-label-sm text-label-sm uppercase tracking-[0.25em] text-primary">
           {kicker}
@@ -102,7 +102,7 @@ export default function HorizontalProjects({
               return (
                 <article
                   key={project?.id ?? number}
-                  className="group relative flex h-[62vh] min-h-[400px] w-[78vw] max-w-[520px] shrink-0 snap-center flex-col justify-end border border-white/10 bg-surface-container-low/60 p-6"
+                  className="group relative flex h-[62vh] min-h-[400px] w-[78vw] max-w-[520px] shrink-0 snap-center flex-col justify-end border border-black/15 bg-surface-container p-6 shadow-md"
                 >
                   {project ? (
                     <img
@@ -115,10 +115,10 @@ export default function HorizontalProjects({
                   ) : (
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-surface-container/60 animate-pulse motion-reduce:animate-none"
+                      className="absolute inset-0 bg-surface-container/80 animate-pulse motion-reduce:animate-none"
                     />
                   )}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/85 to-background/15" />
                   <div className="relative flex flex-col gap-3">
                     <div className="flex items-center justify-between font-code-md text-code-md uppercase tracking-[0.18em] text-primary">
                       <span>#{number}</span>

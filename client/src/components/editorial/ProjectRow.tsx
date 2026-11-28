@@ -19,7 +19,7 @@ export default function ProjectRow({ project, index }: ProjectRowProps) {
     <Reveal delay={index * 90}>
       <Link
         to="/work"
-        className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-white/10 py-6 transition-colors duration-300 hover:bg-white/[0.03] md:grid-cols-[auto_1fr_6rem_auto] md:gap-8"
+        className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-black/10 py-6 transition-colors duration-300 hover:bg-black/[0.025] md:grid-cols-[auto_1fr_6rem_auto] md:gap-8"
       >
         <span className="font-code-md text-code-md text-primary">{number}</span>
         <div className="min-w-0">
@@ -30,7 +30,7 @@ export default function ProjectRow({ project, index }: ProjectRowProps) {
             {description}
           </p>
         </div>
-        <div className="hidden h-16 w-24 overflow-hidden border border-white/10 opacity-70 transition-opacity duration-300 group-hover:opacity-100 md:block">
+        <div className="hidden h-16 w-24 overflow-hidden border border-black/10 opacity-80 transition-opacity duration-300 group-hover:opacity-100 md:block">
           <img
             src={resolveProjectImage(project.title, project.imageUrl)}
             alt=""
@@ -38,7 +38,7 @@ export default function ProjectRow({ project, index }: ProjectRowProps) {
             className="h-full w-full object-cover"
           />
         </div>
-        <span className="material-symbols-outlined text-outline transition-all duration-300 group-hover:translate-x-1 group-hover:text-primary">
+        <span className="material-symbols-outlined text-on-surface-variant transition-all duration-300 group-hover:translate-x-1 group-hover:text-primary">
           arrow_outward
         </span>
       </Link>

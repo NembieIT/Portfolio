@@ -37,9 +37,9 @@ export default function ShowcaseIntro({ count, level = 2 }: ShowcaseIntroProps) 
           </p>
         </Reveal>
         <Reveal delay={200}>
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 font-label-sm text-label-sm uppercase tracking-[0.18em] text-outline">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-black/15 pt-5 font-label-sm text-label-sm uppercase tracking-[0.18em] text-on-surface-variant">
             <span>{messages.showcase.introLabel}</span>
-            <span className="text-immersive-blue">
+            <span className="font-semibold text-primary">
               {String(count).padStart(2, '0')} / {messages.showcase.introUnit}
             </span>
           </div>
