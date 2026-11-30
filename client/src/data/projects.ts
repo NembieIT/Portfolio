@@ -50,9 +50,23 @@ const seedProjects: readonly SeedProject[] = [
     githubUrl: 'https://github.com/NembieIT/TaskManager_CT240',
     accent: 'inverse-primary',
   },
+  {
+    title: 'Bookstore with RAG-Based Semantic Search',
+    titleVi: 'BookStore kết hợp tìm kiếm RAG',
+    category: 'E-commerce + RAG',
+    description:
+      'AI-integrated online bookstore for a 1,500-title catalog: semantic search, a natural-language book advisor with explained recommendations, and RAG-based PDF Q&A with page citations. Modular Spring Boot 3.5 / Java 21 backend with PostgreSQL 16, Qdrant vectors and Spring AI, paired with a React 19 + TypeScript SPA. Atomic checkout with stock locking, JWT role-based access, and guardrails against hallucination and copyright violations.',
+    descriptionVi:
+      'Nhà sách trực tuyến tích hợp AI cho kho ~1.500 đầu sách: tìm kiếm ngữ nghĩa, trợ lý tư vấn sách bằng ngôn ngữ tự nhiên kèm giải thích, và hỏi đáp tài liệu PDF theo RAG có trích dẫn số trang. Backend khối đơn nguyên mô-đun Spring Boot 3.5 / Java 21 với PostgreSQL 16, Qdrant và Spring AI, kết hợp SPA React 19 + TypeScript. Đặt hàng nguyên tử có khóa tồn kho, phân quyền JWT và rào chắn chống bịa đặt, vi phạm bản quyền.',
+    tech: 'Spring Boot • Java 21 • React 19 • PostgreSQL • Qdrant • Spring AI',
+    imageUrl: 'https://github.com/phanphu399/bookstore-system',
+    alt: 'BookStore — giao diện nhà sách trực tuyến với trợ lý AI và hỏi đáp tài liệu RAG.',
+    githubUrl: 'https://github.com/phanphu399/bookstore-system',
+    accent: 'secondary',
+  },
 ];
 
-const ids = ['chat-time', 'smart-chef-ai', 'task-manager'] as const;
+const ids = ['chat-time', 'smart-chef-ai', 'task-manager', 'bookstore-rag'] as const;
 
 export const PROJECTS: readonly ProjectDto[] = seedProjects.map((project, index) =>
   projectDtoSchema.parse({

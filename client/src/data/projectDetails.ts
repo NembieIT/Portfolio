@@ -215,6 +215,74 @@ const PROJECT_DETAILS_BY_TITLE: Record<string, LocalizedProjectDetail> = {
       ],
     },
   },
+  'Bookstore with RAG-Based Semantic Search': {
+    en: {
+      summary:
+        'An online bookstore built for a ~1,500-title catalog, combining full e-commerce operations with semantic search, a natural-language book advisor, and RAG-based document Q&A grounded in uploaded PDFs.',
+      focus:
+        'Keeping every AI answer grounded in real catalog and document context — with page citations, guarded responses, and atomic checkout that never oversells stock.',
+      highlights: [
+        'Implemented semantic book search over the catalog using Qdrant vectors and Spring AI embeddings.',
+        'Built a natural-language advisor that explains each recommendation and links to the book detail page.',
+        'Added PDF document Q&A with RAG retrieval and exact page citations readers can verify.',
+        'Secured checkout with atomic stock locking and JWT role-based access control.',
+        'Added guardrails against hallucination and copyright violations, with honest answers when context is missing.',
+      ],
+      process: [
+        {
+          step: '01',
+          title: 'Modular Backend & Data Model',
+          detail:
+            'Split the Spring Boot 3.5 / Java 21 backend into business modules, modeled the bookstore schema, and managed every change through Flyway migrations.',
+        },
+        {
+          step: '02',
+          title: 'Vector Indexing & RAG Pipeline',
+          detail:
+            'Extracted PDF text with Apache PDFBox, chunked it into searchable passages, embedded them with Spring AI, and indexed the vectors in Qdrant for retrieval.',
+        },
+        {
+          step: '03',
+          title: 'Storefront, AI UI & Safe Checkout',
+          detail:
+            'Built the React 19 + TypeScript SPA with a streaming advisor chat and cited answers, then wired transactional order placement with stock locking.',
+        },
+      ],
+    },
+    vi: {
+      summary:
+        'Nhà sách trực tuyến phục vụ kho ~1.500 đầu sách, kết hợp đầy đủ nghiệp vụ thương mại điện tử với tìm kiếm ngữ nghĩa, trợ lý tư vấn sách bằng ngôn ngữ tự nhiên và hỏi đáp tài liệu PDF theo RAG.',
+      focus:
+        'Giữ mọi câu trả lời AI bám vào dữ liệu sách và tài liệu thật — có trích dẫn số trang, rào chắn an toàn và đặt hàng nguyên tử không bán vượt tồn kho.',
+      highlights: [
+        'Xây dựng tìm kiếm sách ngữ nghĩa trên toàn kho sách bằng véc-tơ Qdrant và embedding qua Spring AI.',
+        'Phát triển trợ lý tư vấn bằng ngôn ngữ tự nhiên, giải thích lý do gợi ý và dẫn trực tiếp tới trang chi tiết sách.',
+        'Bổ sung hỏi đáp tài liệu PDF với truy xuất RAG và trích dẫn số trang để độc giả đối chiếu.',
+        'Bảo vệ luồng đặt hàng bằng giao dịch nguyên tử có khóa tồn kho và phân quyền JWT.',
+        'Thêm rào chắn chống bịa đặt, vi phạm bản quyền và trả lời trung thực khi thiếu ngữ cảnh.',
+      ],
+      process: [
+        {
+          step: '01',
+          title: 'Backend mô-đun & CSDL',
+          detail:
+            'Chia backend Spring Boot 3.5 / Java 21 thành các phân hệ theo miền nghiệp vụ, mô hình hóa CSDL nhà sách và quản lý thay đổi bằng Flyway.',
+        },
+        {
+          step: '02',
+          title: 'Đánh chỉ mục véc-tơ & RAG',
+          detail:
+            'Trích văn bản PDF bằng Apache PDFBox, chia đoạn, tạo embedding với Spring AI và nạp véc-tơ vào Qdrant để truy xuất ngữ nghĩa.',
+        },
+        {
+          step: '03',
+          title: 'Storefront, AI & Đặt hàng an toàn',
+          detail:
+            'Xây dựng SPA React 19 + TypeScript với khung chat streaming và câu trả lời có trích dẫn, kết nối đặt hàng giao dịch có khóa tồn kho.',
+        },
+      ],
+    },
+  },
 };
 
 export function getProjectDetailContent(

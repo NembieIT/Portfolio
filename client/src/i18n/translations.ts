@@ -39,7 +39,7 @@ export const translations = {
       kicker: 'Selected projects',
       heading: 'Things I have built.',
       description:
-        'Three projects, three different stacks — real-time chat over WebSocket, food recognition with YOLOv8, and a full-stack task manager running on Spring Boot.',
+        'Four projects, four different stacks — real-time chat over WebSocket, food recognition with YOLOv8, a full-stack task manager on Spring Boot, and an AI bookstore with RAG search.',
       projectCount: (count: number) => `${count} projects`,
       filterLabel: 'Filter by stack',
       filterAll: 'All',
@@ -98,7 +98,7 @@ export const translations = {
           {
             period: 'Student projects',
             title: 'Real apps, real stacks',
-            text: 'Shipped ChatTime with WebSocket and JWT, SmartChefAI with YOLOv8, and a Task Manager on Spring Boot + MySQL. Three projects, three different stacks, each one deployed.',
+            text: 'Shipped ChatTime with WebSocket and JWT, SmartChefAI with YOLOv8, a Task Manager on Spring Boot + MySQL, and an AI bookstore with Qdrant-based RAG search. Four projects, four different stacks, each built end to end.',
           },
           {
             period: 'Now',
@@ -260,7 +260,7 @@ export const translations = {
       kicker: 'Dự án tiêu biểu',
       heading: 'Những thứ mình đã xây.',
       description:
-        'Ba dự án, ba stack khác nhau — chat thời gian thực qua WebSocket, nhận diện thực phẩm bằng YOLOv8, và task manager full-stack chạy trên Spring Boot.',
+        'Bốn dự án, bốn stack khác nhau — chat thời gian thực qua WebSocket, nhận diện thực phẩm bằng YOLOv8, task manager full-stack chạy trên Spring Boot, và nhà sách tích hợp AI với tìm kiếm RAG.',
       projectCount: (count: number) => `${count} dự án`,
       filterLabel: 'Lọc theo stack',
       filterAll: 'Tất cả',
@@ -319,7 +319,7 @@ export const translations = {
           {
             period: 'Dự án sinh viên',
             title: 'Ứng dụng thật, stack thật',
-            text: 'Mình xây dựng ChatTime với WebSocket và JWT, SmartChefAI với YOLOv8, và Task Manager trên Spring Boot + MySQL. Ba dự án, ba stack khác nhau, mỗi cái đều chạy thật.',
+            text: 'Mình xây dựng ChatTime với WebSocket và JWT, SmartChefAI với YOLOv8, Task Manager trên Spring Boot + MySQL, và nhà sách tích hợp AI với tìm kiếm RAG trên Qdrant. Bốn dự án, bốn stack khác nhau, mỗi cái đều làm từ đầu đến cuối.',
           },
           {
             period: 'Hiện tại',
