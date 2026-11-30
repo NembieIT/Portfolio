@@ -3,8 +3,8 @@ import { projectDtoSchema, type ProjectDto } from '@shared/index';
 type SeedProject = Omit<ProjectDto, 'id'>;
 
 /**
- * Offline copy of the three documents seeded into MongoDB by `server/scripts/seed.ts`.
- * Used only when the API cannot reach the database, so the Work index stays usable.
+ * Hardcoded project set shown everywhere in the portfolio.
+ * The API response is intentionally ignored — this list is the single source of truth for the UI.
  */
 const seedProjects: readonly SeedProject[] = [
   {
@@ -54,9 +54,9 @@ const seedProjects: readonly SeedProject[] = [
 
 const ids = ['chat-time', 'smart-chef-ai', 'task-manager'] as const;
 
-export const FALLBACK_PROJECTS: readonly ProjectDto[] = seedProjects.map((project, index) =>
+export const PROJECTS: readonly ProjectDto[] = seedProjects.map((project, index) =>
   projectDtoSchema.parse({
     ...project,
-    id: ids[index] ?? `fallback-${index}`,
+    id: ids[index] ?? `project-${index}`,
   }),
 );

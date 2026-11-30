@@ -3,36 +3,13 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useMemo, useState } from 'react';
 import { prefersReducedMotion } from '../animations/motion';
 import ShowcaseSection from '../components/editorial/showcase/ShowcaseSection';
-import { useProjects } from '../hooks/useProjects';
+import { PROJECTS } from '../data/projects';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Work() {
-  const { messages } = useLanguage();
-  const { state, reload } = useProjects();
-
   return (
     <div className="flex w-full flex-col gap-stack-lg bg-background py-stack-lg">
-      {state.status === 'loading' ? (
-        <WorkSkeleton />
-      ) : (
-        <>
-          {state.source === 'fallback' ? (
-            <div className="mx-[var(--spacing-margin-desktop)] flex flex-wrap items-center justify-between gap-4 border border-primary/40 bg-primary/5 px-5 py-4">
-              <p className="font-body-md text-body-md text-on-surface-variant">
-                {messages.workPage.fallbackNotice}
-              </p>
-              <button
-                type="button"
-                onClick={reload}
-                className="min-h-11 border-b border-primary pb-1 font-label-sm text-label-sm uppercase tracking-[0.18em] text-primary transition-transform duration-300 hover:translate-x-1"
-              >
-                {messages.workPage.retryConnection}
-              </button>
-            </div>
-          ) : null}
-          <WorkIndex projects={state.projects} />
-        </>
-      )}
+      <WorkIndex projects={PROJECTS} />
     </div>
   );
 }
@@ -104,28 +81,11 @@ function WorkIndex({ projects }: { projects: readonly ProjectDto[] }) {
             <ShowcaseSection
               key="work-showcase"
               projects={visible}
-              status="ready"
               showViewAll={false}
               headingLevel={1}
             />
           </motion.div>
         </AnimatePresence>
-      </div>
-    </div>
-  );
-}
-
-function WorkSkeleton() {
-  return (
-    <div
-      role="status"
-      aria-label="Loading projects"
-      className="mx-[var(--spacing-margin-desktop)] flex flex-col gap-gutter animate-pulse motion-reduce:animate-none"
-    >
-      <div className="aspect-[16/10] w-full bg-surface-container" />
-      <div className="grid grid-cols-1 gap-gutter md:grid-cols-2">
-        <div className="aspect-[4/3] bg-surface-container" />
-        <div className="aspect-[4/3] bg-surface-container" />
       </div>
     </div>
   );

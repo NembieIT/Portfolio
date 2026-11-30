@@ -1,10 +1,8 @@
 import {
   apiErrorSchema,
   contactMessageSchema,
-  projectsResponseSchema,
   type ApiError,
   type ContactMessageInput,
-  type ProjectsResponse,
 } from '@shared/index';
 
 export class ApiClientError extends Error {
@@ -26,12 +24,6 @@ async function readResponse(response: Response): Promise<unknown> {
   }
 
   return body;
-}
-
-export async function getProjects(): Promise<ProjectsResponse> {
-  const response = await fetch('/api/v1/projects');
-  const body = await readResponse(response);
-  return projectsResponseSchema.parse(body);
 }
 
 export async function submitContact(input: ContactMessageInput): Promise<void> {

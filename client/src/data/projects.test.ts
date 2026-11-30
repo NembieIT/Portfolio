@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { FALLBACK_PROJECTS } from './fallbackProjects';
+import { PROJECTS } from './projects';
 
-describe('fallback projects', () => {
-  it('contains the three seeded projects in order', () => {
-    expect(FALLBACK_PROJECTS.map((project) => project.title)).toEqual([
+describe('hardcoded projects', () => {
+  it('contains the three projects in order', () => {
+    expect(PROJECTS.map((project) => project.title)).toEqual([
       'ChatTime',
       'SmartChefAI',
       'Task Manager',
     ]);
   });
 
-  it('keeps the seeded categories, stacks and repository links', () => {
+  it('keeps the expected categories, stacks and repository links', () => {
     expect(
-      FALLBACK_PROJECTS.map(({ category, tech, githubUrl, accent }) => ({
+      PROJECTS.map(({ category, tech, githubUrl, accent }) => ({
         category,
         tech,
         githubUrl,
@@ -41,7 +41,7 @@ describe('fallback projects', () => {
   });
 
   it('keeps the bilingual Task Manager copy', () => {
-    const taskManager = FALLBACK_PROJECTS[2];
+    const taskManager = PROJECTS[2];
     expect(taskManager?.titleVi).toBe('Quản lý công việc');
     expect(taskManager?.descriptionVi).toContain('ReactJS + Zustand');
   });

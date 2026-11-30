@@ -9,7 +9,7 @@ import HeroOrbit from '../components/editorial/HeroOrbit';
 import ParallaxLayer from '../components/editorial/ParallaxLayer';
 import ShowcaseSection from '../components/editorial/showcase/ShowcaseSection';
 import StaggerList from '../components/editorial/StaggerList';
-import { useProjects } from '../hooks/useProjects';
+import { PROJECTS } from '../data/projects';
 import { useLanguage } from '../i18n/LanguageContext';
 import portraitImg from '../pics/gioithieu.jpg';
 
@@ -18,9 +18,7 @@ gsap.registerPlugin(ScrollTrigger);
 const ScrollCue = lazy(() => import('../components/editorial/ScrollCue'));
 
 export default function Home() {
-  const { state } = useProjects();
   const rootRef = useRef<HTMLDivElement>(null);
-  const featured = state.status === 'ready' ? state.projects.slice(0, 3) : [];
 
   useParallax(rootRef);
 
@@ -51,8 +49,8 @@ export default function Home() {
   return (
     <div ref={rootRef} className="relative w-full bg-background">
       <Hero />
-      <Manifesto projectCount={state.status === 'ready' ? state.projects.length : 3} />
-      <ShowcaseSection key="home-showcase" projects={featured} status={state.status} />
+      <Manifesto projectCount={PROJECTS.length} />
+      <ShowcaseSection key="home-showcase" projects={PROJECTS} />
       <FieldNotes />
       <Closer />
     </div>
@@ -88,7 +86,6 @@ function Hero() {
       </div>
 
       <div className="relative z-10 mx-auto mt-auto w-full max-w-container-max pt-24">
-
         <div className="grid grid-cols-1 gap-gutter lg:grid-cols-12 lg:items-end">
           {/* Left — headline + CTAs */}
           <div className="flex flex-col gap-6 lg:col-span-9">

@@ -9,22 +9,18 @@ import { useShowcaseMotion } from './useShowcaseMotion';
 
 type ShowcaseSectionProps = {
   projects: readonly ProjectDto[];
-  status: 'loading' | 'ready';
   showViewAll?: boolean;
   headingLevel?: 1 | 2;
 };
 
 export default function ShowcaseSection({
   projects,
-  status,
   showViewAll = true,
   headingLevel = 2,
 }: ShowcaseSectionProps) {
   const { messages } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
-  useShowcaseMotion(sectionRef, status === 'ready');
-
-  if (status === 'loading') return <ShowcaseSkeleton />;
+  useShowcaseMotion(sectionRef);
 
   const [featured, ...gallery] = projects;
 
@@ -59,27 +55,6 @@ export default function ShowcaseSection({
             </MagneticLink>
           </div>
         ) : null}
-      </div>
-    </section>
-  );
-}
-
-function ShowcaseSkeleton() {
-  const { messages } = useLanguage();
-
-  return (
-    <section
-      role="status"
-      aria-label={messages.workPage.kicker}
-      className="relative z-10 px-margin-desktop py-stack-xl"
-    >
-      <div className="mx-auto flex max-w-container-max flex-col gap-gutter animate-pulse motion-reduce:animate-none">
-        <div className="h-20 w-2/3 bg-surface-container/60" />
-        <div className="aspect-[16/11] w-full bg-surface-container/60" />
-        <div className="flex gap-gutter overflow-hidden">
-          <div className="aspect-[4/5] w-[min(90vw,840px)] shrink-0 bg-surface-container/60" />
-          <div className="aspect-[4/5] w-[min(90vw,840px)] shrink-0 bg-surface-container/60" />
-        </div>
       </div>
     </section>
   );

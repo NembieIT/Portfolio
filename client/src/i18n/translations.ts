@@ -43,9 +43,6 @@ export const translations = {
       projectCount: (count: number) => `${count} projects`,
       filterLabel: 'Filter by stack',
       filterAll: 'All',
-      fallbackNotice:
-        'Offline preview — showing the saved project set while the API is unavailable.',
-      retryConnection: 'Retry connection',
     },
     workCard: {
       viewProject: 'View project',
@@ -267,8 +264,6 @@ export const translations = {
       projectCount: (count: number) => `${count} dự án`,
       filterLabel: 'Lọc theo stack',
       filterAll: 'Tất cả',
-      fallbackNotice: 'Xem ngoại tuyến — đang hiển thị bộ dự án đã lưu khi API không khả dụng.',
-      retryConnection: 'Thử kết nối lại',
     },
     workCard: {
       viewProject: 'Xem dự án',
